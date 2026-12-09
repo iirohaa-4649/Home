@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="ja" class="anim-ready" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 14.857142px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px;"><head><style>:root{--header-height:0px;--bottom-padding:14px}body{padding-top:var(--header-height,0)}</style><script>!function(){var r=document.getElementById('root');if(!r)return;new MutationObserver(function(m,o){if(r.children.length>0){document.body.style.paddingTop='0';o.disconnect()}}).observe(r,{childList:true})}()</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta content="light dark" name="color-scheme">
+<link href="data:," rel="icon">
+<title>動画編集、承ります。｜動画編集サービス</title>
+<meta content="ショート動画・長尺動画・配信切り抜きの編集を承ります。料金と制作実績をご覧ください。" name="description">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Outfit:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1b2e;
+  --muted:#5a6b82;
+  --blue:#1d6fe0;
+  --blue-deep:#0b4fae;
+  --sky:#38b6f6;
+  --glass:rgba(255,255,255,.66);
+  --glass-strong:rgba(255,255,255,.85);
+  --glass-line:rgba(29,111,224,.16);
+  --hair:rgba(13,27,46,.09);
+  --field:rgba(255,255,255,.75);
+  --shadow:0 14px 34px rgba(11,79,174,.10);
+  --shadow-sm:0 6px 18px rgba(11,79,174,.08);
+  --ok:#0e9f6e;
+  --header-h:60px;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#eef4fc;
+    --muted:#9db1c9;
+    --blue:#5ea8ff;
+    --blue-deep:#8fc2ff;
+    --sky:#6fd3ff;
+    --glass:rgba(10,26,48,.6);
+    --glass-strong:rgba(13,32,58,.82);
+    --glass-line:rgba(94,168,255,.22);
+    --hair:rgba(255,255,255,.1);
+    --field:rgba(255,255,255,.06);
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+    --shadow-sm:0 6px 18px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+  min-height:100vh;
+  background:
+    linear-gradient(180deg, rgba(56,182,246,.10), rgba(56,182,246,0) 340px),
+    linear-gradient(168deg, #f4f9ff 0%, #ffffff 46%, #eef6ff 100%);
+  background-attachment:fixed;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+@media (prefers-color-scheme: dark){
+  body{
+    background:
+      linear-gradient(180deg, rgba(56,182,246,.12), rgba(56,182,246,0) 340px),
+      linear-gradient(168deg, #081426 0%, #0a1a30 52%, #06101f 100%);
+    background-attachment:fixed;
+  }
+}
+/* geometric layer */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(29,111,224,.14) 1px, transparent 1.6px),
+    linear-gradient(rgba(29,111,224,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,111,224,.045) 1px, transparent 1px);
+  background-size:22px 22px, 72px 72px, 72px 72px;
+  background-position:0 0,0 0,0 0;
+  mask-image:linear-gradient(180deg, black 0%, black 62%, transparent 96%);
+  -webkit-mask-image:linear-gradient(180deg, black 0%, black 62%, transparent 96%);
+}
+.geo{position:absolute;pointer-events:none;color:var(--blue)}
+.geo-ring{width:118px;height:118px;border:1.5px solid rgba(29,111,224,.28);border-radius:50%}
+.geo-ring::after{content:"";position:absolute;inset:14px;border:1px dashed rgba(56,182,246,.45);border-radius:50%}
+.geo-square{width:54px;height:54px;border:1.5px solid rgba(29,111,224,.30);transform:rotate(18deg)}
+.geo-square::after{content:"";position:absolute;inset:8px;background:rgba(56,182,246,.12)}
+.geo-tri{width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid rgba(29,111,224,.14)}
+.geo-tri::after{content:"";position:absolute;left:-18px;top:12px;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:30px solid var(--glass-strong)}
+.geo-plus{width:22px;height:22px}
+.geo-plus::before,.geo-plus::after{content:"";position:absolute;background:currentColor;opacity:.55;border-radius:999px}
+.geo-plus::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+.geo-plus::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+.geo-dots{display:grid;grid-template-columns:repeat(5,6px);gap:10px}
+.geo-dots i{width:6px;height:6px;border-radius:50%;background:rgba(29,111,224,.28);display:block}
+.geo-bar{height:6px;background:repeating-linear-gradient( -45deg, var(--blue) 0 8px, transparent 8px 16px);opacity:.18;border-radius:999px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--blue)}
+h1,h2,h3,.nav a,summary{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+section{scroll-margin-top:calc(var(--header-h) + 16px)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid var(--glass-line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid var(--glass-line);
+}
+.nav{max-width:1060px;margin:0 auto;padding:0 20px;min-height:var(--header-h);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700;padding:10px 13px;border-radius:8px;line-height:1.2;white-space:nowrap}
+.nav a:hover{background:var(--field);color:var(--blue)}
+.nav a.cta{margin-left:auto;background:var(--blue);color:#fff;padding:11px 20px;box-shadow:var(--shadow-sm)}
+.nav a.cta:hover{background:var(--blue-deep);color:#fff}
+@media(max-width:640px){.nav{padding-top:8px;padding-bottom:8px}.nav a.cta{margin-left:0}section{scroll-margin-top:118px}}
+
+/* hero */
+.hero{position:relative;padding:76px 0 10px;overflow:visible}
+.hero::before{content:"";position:absolute;top:64px;right:20px;width:150px;height:1px;background:linear-gradient(90deg,var(--blue),transparent)}
+.hero::after{content:"";position:absolute;top:76px;right:20px;width:88px;height:1px;background:linear-gradient(90deg,var(--sky),transparent)}
+.hero .geo-ring{top:18px;right:118px}
+.hero .geo-square{top:118px;right:28px}
+.hero .geo-tri{top:188px;right:148px}
+.hero .geo-plus{top:42px;right:262px}
+.hero .geo-dots{top:210px;right:24px}
+.hero .geo-bar{top:12px;left:0;width:120px}
+@media(max-width:860px){.hero .geo-ring{right:12px;top:8px;width:82px;height:82px}.hero .geo-square{width:36px;height:36px;top:92px;right:10px}.hero .geo-tri{transform:scale(.7);top:132px;right:72px}.hero .geo-dots,.hero .geo-plus{display:none}}
+@media(max-width:640px){.hero::before,.hero::after{display:none}.hero .geo-ring{opacity:.5}.hero{padding-left:26px;padding-right:20px}}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:7px 16px 7px 12px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--glass-line);border-radius:999px;font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.14em;box-shadow:var(--shadow-sm)}
+.hero-tag i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+.hero h1{font-size:clamp(2.3rem,6.4vw,3.6rem);font-weight:900;line-height:1.25;margin:0 0 20px;letter-spacing:.02em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--blue-deep) 5%,var(--blue) 48%,var(--sky) 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-intro{max-width:46em;margin:0 0 26px;color:var(--muted);font-size:1.02rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 38px;padding:0;list-style:none}
+.hero-points li{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--glass-line);border-radius:999px;padding:8px 17px;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-sm)}
+.hero-points li b{color:var(--blue);font-weight:700}
+/* hero about layout */
+.hero .kicker{margin-bottom:14px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:38px;align-items:start}
+.hero-about-text p{margin:0 0 13px;color:var(--muted);font-size:.98rem;max-width:40em}
+.hero-about-text p:last-child{margin-bottom:0}
+.feature-panel{margin-top:24px;padding:8px 22px}
+.feature-panel ul{list-style:none;margin:0;padding:0}
+.feature-panel li{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--hair);align-items:flex-start}
+.feature-panel li:last-child{border-bottom:none}
+.feature-panel .fm{flex:none;width:10px;height:10px;margin-top:9px;background:var(--blue);transform:rotate(45deg);box-shadow:12px 0 0 rgba(56,182,246,.45)}
+.feature-panel b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.99rem;letter-spacing:.02em;line-height:1.5}
+.feature-panel span{display:block;color:var(--muted);font-size:.87rem;line-height:1.6}
+.hero-figure{position:relative;margin:0}
+.hero-figure .fig-frame{overflow:hidden;border-radius:var(--radius);line-height:0}
+.hero-figure img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;display:block;image-rendering:pixelated}
+.hero-figure::before{content:"";position:absolute;left:-14px;bottom:26px;width:44px;height:44px;border:1.5px solid rgba(29,111,224,.3);transform:rotate(18deg);z-index:2;pointer-events:none}
+.hero-figure::after{content:"";position:absolute;right:-10px;top:-12px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(29,111,224,.4);z-index:2;pointer-events:none}
+.hero-figure figcaption{margin-top:10px;font-size:.8rem;color:var(--muted);text-align:center}
+.hero-bottom{margin-top:34px}
+.hero-bottom .hero-points{margin-bottom:24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:1rem;color:var(--blue);text-decoration:none;padding:13px 26px;border-radius:999px;border:1.5px solid var(--blue);background:var(--glass);min-height:3rem}
+.btn-ghost:hover{background:rgba(29,111,224,.08)}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-figure{max-width:300px;margin:0 auto;width:100%}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* sections */
+.section{padding:56px 0 10px;position:relative}
+.section .wrap{position:relative}
+.section .wrap::before{content:"";position:absolute;right:20px;top:2px;width:28px;height:28px;border-top:1.5px solid rgba(29,111,224,.22);border-right:1.5px solid rgba(29,111,224,.22);pointer-events:none}
+.portfolio-card{position:relative;overflow:hidden}
+.portfolio-card::before{content:"";position:absolute;right:110px;top:-28px;width:84px;height:84px;border:1px solid rgba(29,111,224,.16);transform:rotate(24deg);pointer-events:none}
+.portfolio-card::after{content:"";position:absolute;left:22px;bottom:14px;width:52px;height:5px;background:repeating-linear-gradient(-45deg,var(--blue) 0 6px,transparent 6px 12px);opacity:.16;border-radius:999px;pointer-events:none}
+.guide-box{position:relative;overflow:hidden}
+.guide-box::after{content:"";position:absolute;right:14px;top:14px;width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(29,111,224,.35);pointer-events:none}
+.flow .n{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0;width:36px;height:36px}
+.flow li.flow-start .n{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.kicker{display:flex;align-items:center;gap:11px;font-family:"Outfit",sans-serif;font-weight:600;font-size:.74rem;letter-spacing:.3em;color:var(--blue);margin:0 0 10px;text-transform:uppercase}
+.kicker::before{content:"";width:10px;height:10px;background:var(--blue);flex:none;transform:rotate(45deg);box-shadow:14px 0 0 rgba(56,182,246,.55)}
+.kicker::after{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);flex:none;margin-left:2px}
+.section h2{font-size:clamp(1.55rem,3.8vw,2.05rem);font-weight:900;margin:0 0 10px;line-height:1.4;letter-spacing:.02em}
+.section .sub{color:var(--muted);margin:0 0 28px;max-width:46em}
+h3.block{font-size:1.12rem;font-weight:900;margin:34px 0 12px;font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+.note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.note-list{font-size:.93rem;margin:10px 0 0;padding-left:1.3em}
+.note-list li{margin-bottom:6px}
+.backlink{display:inline-flex;align-items:center;min-height:2.25rem;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--blue)}
+.backlink.top{margin:8px 0 14px}
+
+/* price index cards */
+.aud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:900px){.aud-grid{grid-template-columns:1fr}}
+.aud-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px;padding:28px 25px;text-decoration:none;color:var(--ink);border-top:3px solid var(--blue);transition:box-shadow .25s ease,border-color .25s ease}
+.aud-card::before{content:"";position:absolute;right:-18px;top:38px;width:72px;height:72px;border:1px solid rgba(29,111,224,.18);border-radius:50%;pointer-events:none}
+.aud-card::after{content:"";position:absolute;right:18px;bottom:18px;width:10px;height:10px;border:1.5px solid rgba(29,111,224,.35);transform:rotate(45deg);pointer-events:none}
+.aud-card.fmt-clip-c{border-top-color:var(--sky)}
+.aud-card.fmt-month-c{border-top-color:var(--blue-deep)}
+.aud-card:hover{box-shadow:0 20px 40px rgba(11,79,174,.16)}
+.aud-ic{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--blue);background:rgba(29,111,224,.08);border:1px solid var(--glass-line)}
+.aud-ic svg{width:27px;height:27px}
+.aud-card h3{margin:0;font-size:1.24rem;font-weight:900;letter-spacing:.02em}
+.aud-card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.aud-card .from{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.9rem;color:var(--muted)}
+.aud-card .from b{font-size:1.18rem;color:var(--ink)}
+.aud-card .go{font-weight:700;font-size:.95rem;color:var(--blue);font-family:"Zen Kaku Gothic New",sans-serif}
+
+/* rate pages */
+.rate-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding:22px 26px;border-radius:var(--radius) var(--radius) 0 0;color:var(--ink);position:relative;overflow:hidden;background:var(--glass-strong);border-bottom:1px solid var(--glass-line);background-image:radial-gradient(circle, rgba(29,111,224,.16) 1px, transparent 1.5px);background-size:14px 14px;background-position:right 18px center;background-repeat:no-repeat;background-size:120px 54px}
+.rate-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--sky))}
+.rate-head::after{content:"";position:absolute;right:22px;top:50%;width:14px;height:14px;border:1.5px solid rgba(29,111,224,.35);transform:translateY(-50%) rotate(45deg);pointer-events:none}
+.rate-head h2{margin:0;font-size:1.38rem;font-weight:900;color:var(--ink);letter-spacing:.02em}
+.rate-head span{font-size:.88rem;color:var(--muted)}
+.rate-body{border-radius:0 0 var(--radius) var(--radius);padding:10px 26px 28px;box-shadow:var(--shadow)}
+@media(max-width:640px){.rate-body{padding-left:16px;padding-right:16px}}
+
+/* price tables */
+.price-wrap{border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--glass-strong);margin:10px 0 8px}
+table.price{width:100%;border-collapse:collapse;font-size:.96rem;font-variant-numeric:tabular-nums}
+table.price th,table.price td{padding:14px 15px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--hair)}
+table.price thead th{background:rgba(29,111,224,.07);font-weight:700;font-size:.9rem;color:var(--ink)}
+@media (prefers-color-scheme: dark){table.price thead th{background:rgba(94,168,255,.1)}}
+table.price tbody tr:last-child td{border-bottom:none}
+table.price tbody td:first-child{font-weight:700}
+table.price td.num,table.price th.num{text-align:right;white-space:nowrap}
+table.price td.num{font-weight:700;font-size:1rem}
+table.price td.num b,table.price td b{color:var(--blue)}
+@media(max-width:640px){
+  .price-wrap{overflow:visible;background:transparent;border:none}
+  table.price{display:block}
+  table.price thead{display:none}
+  table.price tbody{display:block}
+  table.price tr{display:block;background:var(--glass-strong);border:1px solid var(--hair);border-radius:12px;padding:13px 16px 7px;margin-bottom:10px}
+  table.price th,table.price td{display:block;border-bottom:none;padding:0}
+  table.price tbody td:first-child{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1.02rem;padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed var(--hair)}
+  table.price td.num{display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:right;white-space:normal;padding:5px 0;font-size:.98rem}
+  table.price td.num::before{content:attr(data-label);font-size:.83rem;font-weight:500;color:var(--muted);text-align:left}
+  table.price td.cell{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0}
+  table.price td.cell::before{content:attr(data-label);font-size:.83rem;font-weight:500;color:var(--muted)}
+  table.price td.cell b{font-size:.98rem}
+}
+/* option table */
+table.price.option-table{table-layout:fixed}
+table.price.option-table th:first-child{width:56%}
+table.price.option-table th.num{width:44%}
+table.price.option-table td.num{color:var(--blue);white-space:normal;line-height:1.55}
+@media(max-width:640px){
+  table.price.option-table{table-layout:auto}
+  table.price.option-table tr{display:block;padding:13px 16px}
+  table.price.option-table td:first-child{border-bottom:none;margin:0;padding:0 0 4px;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.95rem}
+  table.price.option-table td.num{display:block;text-align:right;font-size:.95rem;white-space:normal;line-height:1.55}
+  table.price.option-table td.num::before{content:none}
+}
+
+/* about */
+.about-card{padding:30px 28px;display:flex;flex-wrap:wrap;gap:14px 40px;position:relative;overflow:hidden}
+.about-card::after{content:"";position:absolute;right:16px;bottom:14px;width:52px;height:5px;background:repeating-linear-gradient(-45deg,var(--blue) 0 6px,transparent 6px 12px);opacity:.16;border-radius:999px;pointer-events:none}
+.about-text{flex:1 1 340px;min-width:0}
+.about-text p{margin:0 0 14px;font-size:.97rem}
+.about-text p:last-child{margin-bottom:0}
+.about-facts{flex:0 1 300px;min-width:240px;margin:0;padding:0;list-style:none;align-self:flex-start}
+.about-facts li{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--hair);font-size:.93rem}
+.about-facts li:first-child{padding-top:2px}
+.about-facts li:last-child{border-bottom:none}
+.about-facts .fk{flex:none;width:5.2em;font-weight:700;color:var(--blue);font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+
+/* portfolio */
+.portfolio-card{padding:30px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.portfolio-card .pf-text{flex:1 1 320px;min-width:0}
+.portfolio-card .pf-text h3{margin:0 0 6px;font-size:1.18rem;font-weight:900;letter-spacing:.02em}
+.portfolio-card .pf-text p{margin:0;color:var(--muted);font-size:.93rem}
+.portfolio-btn{display:inline-flex;align-items:center;gap:8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:1rem;background:var(--blue);color:#fff;text-decoration:none;padding:14px 27px;border-radius:999px;box-shadow:var(--shadow-sm);white-space:nowrap;min-height:3rem}
+.portfolio-btn:hover{background:var(--blue-deep)}
+.portfolio-btn .ext{font-size:.85em;opacity:.9}
+
+/* works strip */
+.works-strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.work-card{flex:0 0 216px;scroll-snap-align:start;text-decoration:none;color:var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.work-card .thumb{line-height:0}
+.work-card .thumb svg{width:100%;height:auto;display:block}
+.work-card .w-meta{padding:11px 14px 13px}
+.work-card .w-meta b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.95rem;line-height:1.45}
+.work-card .w-meta span{display:block;color:var(--muted);font-size:.8rem;line-height:1.55;margin-top:2px}
+.work-card .w-go{color:var(--blue);font-weight:700;font-size:.82rem;margin-top:5px;display:block}
+.work-card.all{align-items:center;justify-content:center;text-align:center;padding:20px 16px;gap:6px}
+.work-card.all b{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1rem}
+.work-card.all span{color:var(--muted);font-size:.82rem}
+.work-card.all .w-go{margin-top:2px;font-size:.9rem}
+.works-note{font-size:.82rem;color:var(--muted);margin:2px 0 0}
+
+/* contact destination */
+.contact-dest{padding:20px 24px;margin:0 0 20px;position:relative;overflow:hidden}
+.contact-dest::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--sky))}
+.contact-dest h3{margin:0 0 8px;font-size:1rem;font-weight:900}
+.contact-dest p{margin:0 0 6px;font-size:.94rem}
+.contact-dest p:last-child{margin-bottom:0}
+.contact-dest .mail{font-weight:700;font-size:1.02rem;word-break:break-all}
+.contact-dest .sub-note{color:var(--muted);font-size:.87rem}
+a.btn-main{text-decoration:none;display:inline-flex;align-items:center}
+/* discord contact */
+.discord-box{margin-top:14px;border:1px solid var(--hair);border-radius:8px;background:var(--field);padding:16px 18px}
+.discord-head{display:flex;align-items:center;gap:9px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1rem;margin:0 0 6px}
+.discord-head .d-ic{flex:none;width:34px;height:34px;border-radius:8px;background:#5865F2;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.discord-head .d-ic svg{width:20px;height:20px;display:block}
+.discord-box>p{margin:0 0 12px;font-size:.92rem;color:var(--muted)}
+.discord-id-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.discord-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.08rem;font-weight:700;letter-spacing:.02em;background:var(--glass-strong);border:1px solid var(--hair);border-radius:6px;padding:9px 14px;color:var(--ink);word-break:break-all}
+.discord-copy{font:inherit;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;background:#5865F2;color:#fff;border:none;border-radius:999px;padding:10px 20px;min-height:2.6rem;line-height:1.2}
+.discord-copy:hover{background:#4752c4}
+.discord-copied{font-size:.88rem;font-weight:700;color:var(--ok)}
+.discord-steps{margin:0 0 12px;padding-left:1.4em;font-size:.9rem;color:var(--ink)}
+.discord-steps li{margin-bottom:4px}
+.discord-steps li:last-child{margin-bottom:0}
+.discord-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.discord-open{display:inline-flex;align-items:center;gap:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.95rem;color:#5865F2;text-decoration:none;border:1.5px solid #5865F2;border-radius:999px;padding:10px 20px;min-height:2.6rem;background:var(--glass-strong)}
+.discord-open:hover{background:rgba(88,101,242,.08)}
+.discord-note{font-size:.8rem;color:var(--muted)}
+@media(max-width:640px){.discord-box{padding:14px 14px}.discord-id{flex:1 1 100%;text-align:center}.discord-copy{flex:1 1 auto;text-align:center}.discord-open{flex:1 1 100%;justify-content:center;text-align:center}}
+
+/* guide boxes */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.guide-grid{grid-template-columns:1fr}}
+.guide-box{padding:24px 26px}
+.guide-box h3{margin:0 0 12px;font-size:1.05rem;font-weight:900;letter-spacing:.02em}
+.guide-box ul{margin:0;padding-left:1.25em;font-size:.93rem}
+.guide-box li{margin-bottom:7px}
+.mat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 30px;font-size:.93rem}
+@media(max-width:760px){.mat-list{grid-template-columns:1fr}}
+.mat-list li{position:relative;padding-left:1.55em;margin-bottom:0}
+.mat-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:700}
+.faq-list{display:grid;gap:12px}
+.faq-item{padding:4px 24px}
+.faq-item summary{cursor:pointer;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.99rem;padding:13px 0;list-style:none;display:flex;align-items:center;gap:11px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"Q";flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:"Outfit",sans-serif;font-weight:700;font-size:.85rem;border-radius:4px}
+.faq-item summary::after{content:"＋";margin-left:auto;color:var(--blue);font-weight:700;flex:none}
+.faq-item[open ] summary::after{content:"−"}
+.faq-item p{margin:0 0 16px;color:var(--muted);font-size:.93rem;padding-left:37px}
+@media(max-width:640px){.faq-item{padding:4px 16px}.faq-item p{padding-left:0}}
+
+/* delivery - compact */
+.delivery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 12px}
+@media(max-width:760px){.delivery-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.delivery-card{padding:20px 12px 16px;text-align:center;position:relative;overflow:hidden}
+.delivery-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--sky))}
+.delivery-card .d-len{display:block;font-size:.88rem;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+.delivery-card .d-days{display:flex;align-items:baseline;justify-content:center;gap:3px;line-height:1;color:var(--ink)}
+.delivery-card .d-days b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:2.35rem;font-weight:900;color:var(--blue);line-height:1}
+.delivery-card .d-days span{font-size:.92rem;font-weight:700}
+.delivery-card .d-label{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
+.delivery-note{text-align:center;font-size:.86rem;color:var(--muted);margin:0}
+
+/* flow */
+.flow{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.flow li{position:relative;padding:22px;border-radius:var(--radius)}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;line-height:1;z-index:3;box-shadow:var(--shadow-sm)}
+@media(min-width:761px){
+  .flow li:nth-child(4){grid-column:3;grid-row:2}
+  .flow li:nth-child(5){grid-column:2;grid-row:2}
+  .flow li:nth-child(6){grid-column:1;grid-row:2}
+  .flow li:nth-child(1)::after,.flow li:nth-child(2)::after{content:"→";left:auto;right:-22px;top:50%;bottom:auto;transform:translateY(-50%)}
+  .flow li:nth-child(3)::after{content:"↓";left:50%;right:auto;top:auto;bottom:-22px;transform:translateX(-50%)}
+  .flow li:nth-child(4)::after,.flow li:nth-child(5)::after{content:"←";left:-22px;right:auto;top:50%;bottom:auto;transform:translateY(-50%)}
+}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:30px}}
+.flow .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:rgba(29,111,224,.09);color:var(--blue);font-family:"Outfit",sans-serif;font-weight:700;font-size:1.02rem;margin-bottom:11px}
+.flow b{display:block;font-size:1.02rem;margin-bottom:4px;font-family:"Zen Kaku Gothic New",sans-serif}
+.flow p{margin:0;color:var(--muted);font-size:.9rem}
+.flow li.flow-start{outline:2px solid var(--blue);outline-offset:-2px}
+.flow li.flow-start .n{background:var(--blue);color:#fff}
+
+/* contact form */
+.contact-form{padding:30px 28px}
+@media(max-width:640px){.contact-form{padding:24px 18px}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.93rem}
+.field label .req{color:var(--blue);font-size:.74rem;font-weight:700;margin-left:6px;border:1px solid var(--blue);padding:2px 8px;border-radius:999px}
+.field label .opt{color:var(--muted);font-size:.78rem;font-weight:500;margin-left:6px}
+.field .hint{color:var(--muted);font-size:.82rem;margin:0}
+.field input[type="text"],.field input[type="email"],.field input[type="url"],.field input[type="date"],.field select,.field textarea{width:100%;font:inherit;font-size:.97rem;color:var(--ink);background:var(--field);border:1px solid var(--hair);border-radius:10px;padding:11px 14px;line-height:1.5}
+.field textarea{min-height:7.5em;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label.chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--hair);border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:500;background:var(--field);min-height:2.5rem}
+.radio-row label.chip:has(input:checked){background:var(--blue);color:#fff;font-weight:700;border-color:transparent}
+.radio-row input{accent-color:var(--blue);width:1.05em;height:1.05em;margin:0}
+.form-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-main{font:inherit;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;border:none;border-radius:999px;padding:13px 30px;font-size:1rem;box-shadow:var(--shadow-sm);min-height:3rem}
+.btn-main:hover{background:var(--blue-deep)}
+.form-result{margin-top:24px;display:none}
+.form-result.show{display:block}
+.form-result h3{font-size:1rem;margin:0 0 6px}
+.form-result p{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.form-result textarea{width:100%;font:inherit;font-size:.92rem;color:var(--ink);background:var(--field);border:1px solid var(--hair);border-radius:10px;padding:14px;min-height:12em;resize:vertical}
+.copy-done{color:var(--ok);font-weight:700;font-size:.9rem}
+footer.site{padding:46px 0 32px;color:var(--muted);font-size:.85rem;text-align:center;position:relative}
+footer.site::before{content:"";display:block;width:72px;height:10px;margin:0 auto 18px;background:
+  linear-gradient(var(--blue),var(--blue)) center/10px 10px no-repeat;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background-color:rgba(29,111,224,.35)}
+.contact-form{position:relative;overflow:hidden}
+.contact-form::before{content:"";position:absolute;right:-22px;top:-22px;width:96px;height:96px;border:1px solid rgba(29,111,224,.16);border-radius:50%;pointer-events:none}
+.contact-form::after{content:"";position:absolute;left:18px;top:16px;width:8px;height:8px;background:rgba(56,182,246,.5);transform:rotate(45deg);pointer-events:none}
+/* ===== HELLO! title + motion (cool blue-white) ===== */
+.hero-sub{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(1.25rem,3.2vw,1.7rem);letter-spacing:.06em;margin:0 0 18px;color:var(--ink)}
+.hello-title{font-family:"Outfit","Zen Kaku Gothic New",sans-serif !important;letter-spacing:.04em !important}
+.hello-title .hl{background-size:220% 100%;animation:helloShift 5.5s ease-in-out infinite alternate}
+@keyframes helloShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floatYsm{0%,100%{transform:translateY(0) rotate(18deg)}50%{transform:translateY(-8px) rotate(24deg)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes dotWave{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.5);opacity:1}}
+.hero .geo-ring{animation:spinSlow 26s linear infinite,floatY 7s ease-in-out infinite}
+.hero .geo-square{animation:floatYsm 6s ease-in-out infinite}
+.hero .geo-tri{animation:floatY 8s ease-in-out infinite}
+.hero .geo-plus{animation:pulseDot 3.2s ease-in-out infinite}
+.hero .geo-dots i{animation:dotWave 2.6s ease-in-out infinite}
+.hero .geo-dots i:nth-child(3n){animation-delay:.35s}
+.hero .geo-dots i:nth-child(4n){animation-delay:.7s}
+.hero .geo-dots i:nth-child(5n){animation-delay:1.05s}
+.hero .geo-bar{animation:floatY 9s ease-in-out infinite}
+.hero::before,.hero::after{transform-origin:right center;animation:lineGrow 1.1s cubic-bezier(.22,1,.36,1) both}
+.hero::after{animation-delay:.18s}
+.hero-tag i{animation:pulseDot 2.2s ease-in-out infinite}
+.hero .kicker,.hero-tag,.hello-title,.hero-sub,.hero-about-text,.hero-figure{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) both}
+.hero-tag{animation-delay:.08s}
+.hello-title{animation-delay:.16s}
+.hero-sub{animation-delay:.26s}
+.hero-about-text{animation-delay:.36s}
+.hero-figure{animation-delay:.3s}
+.hero .feature-panel{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) .48s both}
+.hero-bottom{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) .6s both}
+.hero-figure .fig-frame{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.hero-figure:hover .fig-frame{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 22px 44px rgba(11,79,174,.18)}
+.hero-figure::before{animation:floatYsm 6.5s ease-in-out infinite}
+.hero-figure::after{animation:pulseDot 3.6s ease-in-out infinite}
+.feature-panel li{transition:transform .3s ease,background .3s ease}
+.feature-panel li:hover{transform:translateX(5px)}
+.aud-card,.delivery-card,.guide-box,.flow li{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.aud-card:hover{transform:translateY(-6px)}
+.delivery-card:hover,.guide-box:hover,.flow li:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,79,174,.14)}
+.portfolio-btn,.btn-main,.btn-ghost{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease}
+.portfolio-btn:hover,.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(11,79,174,.22)}
+.portfolio-btn::after,.btn-main::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+.portfolio-btn:hover::after,.btn-main:hover::after{left:130%}
+.kicker::before{transition:transform .35s ease}
+.section:hover .kicker::before{transform:rotate(135deg)}
+/* scroll reveal: content is never hidden — it only plays a fade-up when it enters view, so links stay reachable even before/without scrolling */
+.anim-ready .reveal.inview{animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .anim-ready .reveal{opacity:1 !important;transform:none !important}
+  html{scroll-behavior:auto}
+}
+/* ===== SHARP EDGE DESIGN PASS ===== */
+:root{
+  --ink:#071426;
+  --muted:#49637f;
+  --blue:#0066e6;
+  --blue-deep:#003b9e;
+  --sky:#00bfff;
+  --glass:rgba(255,255,255,.78);
+  --glass-strong:rgba(255,255,255,.94);
+  --glass-line:rgba(0,102,230,.30);
+  --hair:rgba(7,20,38,.15);
+  --field:rgba(255,255,255,.88);
+  --shadow:8px 8px 0 rgba(0,59,158,.10),0 18px 36px rgba(0,59,158,.10);
+  --shadow-sm:5px 5px 0 rgba(0,102,230,.13),0 8px 20px rgba(0,59,158,.08);
+  --radius:6px;
+  --navy:#071a33;
+  --navy-2:#0a2a52;
+}
+::selection{background:var(--blue);color:#fff}
+body{
+  background:
+    linear-gradient(180deg, rgba(0,191,255,.14), rgba(0,191,255,0) 360px),
+    linear-gradient(115deg, #ffffff 0%, #f2f8ff 54%, #e2f1ff 100%);
+}
+body::before{
+  background-image:
+    radial-gradient(circle, rgba(0,102,230,.17) 1px, transparent 1.6px),
+    linear-gradient(rgba(0,102,230,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,102,230,.055) 1px, transparent 1px);
+  background-size:20px 20px,56px 56px,56px 56px;
+  mask-image:linear-gradient(180deg, black 0%, black 72%, transparent 98%);
+  -webkit-mask-image:linear-gradient(180deg, black 0%, black 72%, transparent 98%);
+}
+.glass{
+  border-color:var(--glass-line);
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(10px) saturate(1.25);
+  backdrop-filter:blur(10px) saturate(1.25);
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--sky);
+  outline-offset:3px;
+}
+
+/* header: deep navy bar with a cyan edge */
+header.site{
+  background:linear-gradient(90deg, rgba(7,26,51,.98), rgba(0,59,158,.96));
+  border-bottom:3px solid var(--sky);
+  box-shadow:0 10px 28px rgba(7,26,51,.20);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);
+  backdrop-filter:blur(14px) saturate(1.3);
+}
+.nav a{color:#eaf6ff;border-radius:3px;letter-spacing:.03em}
+.nav a:hover{background:rgba(255,255,255,.13);color:#fff}
+.nav a.cta{
+  background:var(--sky);
+  color:#04172b;
+  box-shadow:4px 4px 0 rgba(0,0,0,.22);
+}
+.nav a.cta:hover{background:#fff;color:var(--blue-deep)}
+
+/* hero: larger, tighter, harder geometry */
+.hero{padding-top:88px;padding-bottom:18px}
+.hero::before{top:58px;height:3px;background:linear-gradient(90deg,var(--blue-deep),var(--sky),transparent)}
+.hero::after{top:72px;height:3px;background:linear-gradient(90deg,var(--sky),transparent)}
+.geo-ring{border-width:2px;border-color:rgba(0,102,230,.42)}
+.geo-square{border-width:2px;border-color:rgba(0,59,158,.42)}
+.geo-bar{height:10px;opacity:.32;transform:skewX(-24deg)}
+.kicker{
+  width:max-content;
+  max-width:100%;
+  padding:7px 18px 7px 10px;
+  background:var(--navy);
+  color:#dff5ff;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);
+  letter-spacing:.26em;
+}
+.kicker::before{background:var(--sky);box-shadow:none}
+.kicker::after{display:none}
+.hero h1{
+  font-size:clamp(3.4rem,9vw,5.8rem);
+  line-height:.98;
+  letter-spacing:-.035em;
+  margin-bottom:24px;
+}
+.hello-title .hl{
+  background:linear-gradient(96deg,var(--navy) 0%,var(--blue-deep) 34%,var(--blue) 62%,var(--sky) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(5px 5px 0 rgba(0,191,255,.20));
+}
+.hero-about-text p{color:#38536f;font-size:1rem}
+.hero-about-text strong{color:var(--navy)}
+.feature-panel{
+  border-top:5px solid var(--blue);
+  padding-top:4px;
+  padding-bottom:4px;
+}
+.feature-panel .fm{
+  width:12px;height:12px;margin-top:7px;
+  background:var(--navy);
+  box-shadow:7px 7px 0 rgba(0,191,255,.55);
+}
+.feature-panel b{font-size:1.03rem;color:var(--navy)}
+.hero-figure .fig-frame{
+  border:2px solid var(--navy);
+  border-radius:4px;
+  box-shadow:14px 14px 0 rgba(0,102,230,.18),0 22px 42px rgba(0,59,158,.16);
+}
+.hero-figure::before{border-width:2px;border-color:rgba(0,59,158,.48)}
+.hero-figure::after{border-width:2px;border-color:rgba(0,102,230,.55)}
+.hero-points li{
+  border-radius:3px;
+  border:1px solid rgba(0,102,230,.32);
+  border-left:5px solid var(--blue);
+  box-shadow:4px 4px 0 rgba(0,102,230,.10);
+}
+.portfolio-btn,.btn-main{
+  border-radius:3px;
+  background:linear-gradient(90deg,var(--blue-deep),var(--blue) 58%,#009fe8);
+  box-shadow:6px 6px 0 rgba(7,26,51,.16),0 12px 24px rgba(0,59,158,.16);
+  letter-spacing:.04em;
+}
+.portfolio-btn:hover,.btn-main:hover{
+  background:linear-gradient(90deg,var(--navy),var(--blue-deep) 55%,var(--blue));
+  box-shadow:8px 8px 0 rgba(7,26,51,.18),0 16px 30px rgba(0,59,158,.20);
+}
+.btn-ghost{
+  border-radius:3px;
+  border-width:2px;
+  background:rgba(255,255,255,.92);
+  box-shadow:5px 5px 0 rgba(0,102,230,.12);
+}
+.btn-ghost:hover{background:#eaf6ff;transform:translate(-1px,-2px)}
+
+/* section headings */
+.section{padding-top:64px}
+.section .wrap::before{
+  width:44px;height:44px;top:0;
+  border-top:3px solid rgba(0,102,230,.42);
+  border-right:3px solid rgba(0,102,230,.42);
+}
+.section .wrap > h2{
+  font-size:clamp(1.9rem,4.6vw,2.65rem);
+  line-height:1.22;
+  letter-spacing:-.02em;
+  color:var(--navy);
+}
+.section .wrap > h2::before{
+  content:"";
+  display:inline-block;
+  width:12px;height:34px;
+  margin-right:14px;
+  background:linear-gradient(180deg,var(--sky),var(--blue-deep));
+  transform:skewX(-18deg);
+  vertical-align:-6px;
+}
+.section .sub{font-size:.99rem}
+h3.block{font-size:1.18rem;color:var(--navy)}
+
+/* cards and works */
+.aud-card{border-top-width:5px}
+.aud-card:hover{transform:translate(-2px,-7px);box-shadow:10px 10px 0 rgba(0,59,158,.12),0 22px 42px rgba(0,59,158,.15)}
+.aud-ic{
+  border-radius:4px;
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--navy);
+  box-shadow:5px 5px 0 rgba(0,191,255,.35);
+}
+.aud-card .go{letter-spacing:.03em}
+.work-card{border-radius:6px;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.work-card:hover{transform:translateY(-5px);box-shadow:8px 8px 0 rgba(0,59,158,.12),0 18px 34px rgba(0,59,158,.14)}
+.work-card .w-meta{border-top:4px solid var(--blue)}
+.work-card.all{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(224,242,255,.88))}
+.portfolio-card,.guide-box,.contact-form{border-top:4px solid rgba(0,102,230,.55)}
+.delivery-card{border-radius:6px}
+.delivery-card::before{height:6px;background:linear-gradient(90deg,var(--blue-deep),var(--sky))}
+.delivery-card .d-days b{font-size:2.8rem;color:var(--blue-deep)}
+.flow li{border-top:4px solid rgba(0,102,230,.38)}
+.flow li.flow-start{outline:3px solid var(--blue-deep)}
+.flow .n{box-shadow:4px 4px 0 rgba(0,191,255,.28)}
+.contact-dest{border-top:4px solid var(--blue)}
+.contact-dest::before{width:6px;background:linear-gradient(180deg,var(--blue-deep),var(--sky))}
+
+/* rate pages and tables */
+.rate-head{
+  background:linear-gradient(90deg,var(--navy) 0%,var(--blue-deep) 68%,#0077d8 100%);
+  border-bottom:3px solid var(--sky);
+}
+.rate-head h2{color:#fff}
+.rate-head span{color:#c9e7ff}
+.rate-head::before{width:7px;background:var(--sky)}
+.rate-head::after{border-color:rgba(255,255,255,.55)}
+.price-wrap{border:1px solid rgba(7,26,51,.24);border-radius:6px}
+table.price thead th{background:var(--navy-2);color:#fff}
+table.price tbody tr{transition:background .2s ease}
+table.price tbody tr:hover{background:rgba(0,191,255,.07)}
+table.price td.num b,table.price td b{color:var(--blue-deep)}
+
+/* form */
+.field input[type="text"],.field input[type="email"],.field input[type="url"],.field input[type="date"],.field select,.field textarea,.form-result textarea{
+  border:1px solid rgba(7,26,51,.24);
+  border-radius:4px;
+  background:var(--field);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:4px 4px 0 rgba(0,191,255,.20);
+}
+.radio-row label.chip{border-radius:4px}
+.radio-row label.chip:has(input:checked){background:var(--navy);box-shadow:4px 4px 0 rgba(0,191,255,.25)}
+.field label .req{border-radius:3px;background:var(--navy);color:#fff;border-color:var(--navy)}
+footer.site{border-top:1px solid var(--hair)}
+footer.site::before{background-color:rgba(0,102,230,.5)}
+
+@media(max-width:640px){
+  .hero{padding:64px 20px 8px 30px}
+  .hero h1{font-size:clamp(3rem,17vw,4.4rem)}
+  .section .wrap > h2::before{height:28px;width:10px;margin-right:10px;vertical-align:-4px}
+  .nav a{padding:9px 10px}
+  .nav a.cta{box-shadow:3px 3px 0 rgba(0,0,0,.22)}
+  .hero-figure .fig-frame{box-shadow:9px 9px 0 rgba(0,102,230,.18),0 16px 30px rgba(0,59,158,.14)}
+  table.price tr{border-radius:6px}
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#eef6ff;
+    --muted:#a9bed4;
+    --blue:#54a8ff;
+    --blue-deep:#9cc8ff;
+    --sky:#63d8ff;
+    --glass:rgba(8,24,46,.72);
+    --glass-strong:rgba(10,30,56,.92);
+    --glass-line:rgba(99,216,255,.30);
+    --hair:rgba(255,255,255,.14);
+    --field:rgba(255,255,255,.07);
+    --shadow:8px 8px 0 rgba(0,0,0,.22),0 18px 36px rgba(0,0,0,.32);
+    --shadow-sm:5px 5px 0 rgba(99,216,255,.12),0 8px 20px rgba(0,0,0,.28);
+    --navy:#eaf6ff;
+    --navy-2:#123a6b;
+  }
+  body{
+    background:
+      linear-gradient(180deg, rgba(0,140,220,.16), rgba(0,140,220,0) 360px),
+      linear-gradient(115deg, #050f1d 0%, #081a30 56%, #0a2447 100%);
+  }
+  .kicker{background:#dff3ff;color:#071a33}
+  .kicker::before{background:var(--blue-deep)}
+  .hello-title .hl{background:linear-gradient(96deg,#fff 0%,#bfe3ff 30%,#54a8ff 64%,#63d8ff 100%);-webkit-background-clip:text;background-clip:text}
+  .hero-about-text p{color:#b7c9dc}
+  .hero-about-text strong,.feature-panel b,.section .wrap > h2,h3.block{color:#fff}
+  .hero-figure .fig-frame{border-color:#dff3ff;box-shadow:14px 14px 0 rgba(84,168,255,.20),0 22px 42px rgba(0,0,0,.35)}
+  .btn-ghost{background:rgba(8,24,46,.78)}
+  .btn-ghost:hover{background:rgba(18,58,107,.85)}
+  .work-card.all{background:linear-gradient(145deg,rgba(10,30,56,.94),rgba(18,58,107,.88))}
+  .rate-head{background:linear-gradient(90deg,#04101f 0%,#0a2a52 68%,#0066b8 100%)}
+  table.price thead th{background:#123a6b;color:#fff}
+  table.price tbody tr:hover{background:rgba(99,216,255,.08)}
+  .field label .req{background:#dff3ff;color:#071a33;border-color:#dff3ff}
+  .aud-ic{background:#123a6b;border-color:#123a6b;color:#fff}
+  .radio-row label.chip:has(input:checked){background:#123a6b;color:#fff}
+}
+/* status badge on the tachie figure */
+.status-badge{
+  position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);z-index:3;
+  width:calc(100% - 22px);max-width:266px;
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);
+  backdrop-filter:blur(12px) saturate(1.3);
+  border:1.5px solid var(--navy);
+  border-top:5px solid var(--ok);
+  border-radius:6px;
+  box-shadow:8px 8px 0 rgba(0,102,230,.16),0 16px 30px rgba(0,59,158,.16);
+  padding:10px 15px 12px;
+  text-align:left;
+}
+.sb-top{display:flex;align-items:center;gap:7px;font-family:"Outfit",sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.28em;color:var(--muted)}
+.sb-top i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;animation:pulseDot 2.2s ease-in-out infinite}
+.sb-online{margin-left:auto;letter-spacing:.16em;color:var(--ok)}
+.sb-main{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1.32rem;line-height:1.3;color:var(--navy);margin-top:3px;letter-spacing:.04em}
+.sb-sub{display:block;font-size:.76rem;color:var(--muted);line-height:1.55;margin-top:1px}
+@media (prefers-color-scheme: dark){
+  .status-badge{box-shadow:8px 8px 0 rgba(84,168,255,.16),0 16px 30px rgba(0,0,0,.4)}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+/* ===== GAME FLAVOR PASS (light accents on the sharp blue-white base) ===== */
+/* pixel font for the English micro-labels only — headings and body stay as-is */
+.kicker,.sb-top,.faq-item summary::before{font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif}
+.kicker{letter-spacing:.22em}
+.kicker::after{
+  content:"▶▶";display:inline-block;margin-left:2px;
+  font-size:.58rem;letter-spacing:.18em;color:var(--sky);
+}
+.sb-top{letter-spacing:.24em}
+/* blinking block cursor after HELLO! — like a game title screen */
+@keyframes blinkStep{0%,49%{opacity:1}50%,100%{opacity:0}}
+.hello-title::after{
+  content:"";display:inline-block;width:.13em;height:.68em;margin-left:.1em;
+  background:var(--sky);
+  box-shadow:4px 4px 0 rgba(0,102,230,.22);
+  animation:blinkStep 1.15s steps(1,end) infinite;
+  vertical-align:baseline;
+}
+/* pixel squares instead of round dots in the hero geometry */
+.geo-dots i{border-radius:0}
+.hero-tag i{border-radius:0}
+.geo-plus::before,.geo-plus::after{border-radius:0}
+/* status window: notched pixel corners like a game dialog window */
+.status-badge{
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:none;
+  filter:drop-shadow(6px 6px 0 rgba(0,102,230,.16)) drop-shadow(0 14px 22px rgba(0,59,158,.14));
+}
+@media (prefers-color-scheme: dark){
+  .status-badge{filter:drop-shadow(6px 6px 0 rgba(84,168,255,.18)) drop-shadow(0 14px 22px rgba(0,0,0,.4))}
+}
+/* nav + back links get a game cursor arrow on hover/focus */
+.nav a{position:relative}
+.nav a::before{
+  content:"▶";position:absolute;left:1px;top:50%;transform:translateY(-50%) scale(.6);
+  font-size:.55rem;color:var(--sky);opacity:0;transition:opacity .18s ease,transform .18s ease;
+}
+.nav a:hover::before,.nav a:focus-visible::before{opacity:1;transform:translateY(-50%) scale(1)}
+.nav a{padding-left:16px}
+.nav a.cta::before{color:#04172b}
+.backlink::before{content:"◀";font-size:.62rem;margin-right:7px;color:var(--sky)}
+.backlink.up::before{content:"▲"}
+/* delivery day numbers in pixel digits */
+.delivery-card .d-days b{font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+/* flow step numbers read like stage numbers */
+.flow .n{font-family:"DotGothic16","Outfit",sans-serif;border-radius:0}
+/* FAQ "Q" badge goes full pixel square */
+.faq-item summary::before{border-radius:0;box-shadow:3px 3px 0 rgba(0,191,255,.3)}
+/* checkerboard pixel strip divider */
+.pixel-strip{
+  height:14px;max-width:1060px;margin:30px auto 0;padding:0 20px;
+  background-image:repeating-conic-gradient(rgba(0,102,230,.28) 0% 25%, rgba(0,191,255,.10) 0% 50%);
+  background-size:14px 14px;background-repeat:repeat;
+  background-position:center;
+  opacity:.55;
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);
+}
+@media (prefers-color-scheme: dark){
+  .pixel-strip{background-image:repeating-conic-gradient(rgba(99,216,255,.30) 0% 25%, rgba(84,168,255,.10) 0% 50%)}
+}
+.pixel-strip.before-footer{margin-top:44px}
+/* works strip: square game-style scrollbar thumb */
+.works-strip{scrollbar-color:var(--blue) transparent}
+.works-strip::-webkit-scrollbar{height:8px}
+.works-strip::-webkit-scrollbar-thumb{background:var(--blue);border-radius:0}
+.works-strip::-webkit-scrollbar-track{background:rgba(0,102,230,.10)}
+/* work cards: pixel notch on the thumbnail corner */
+.work-card .thumb{position:relative}
+.work-card .thumb::after{
+  content:"";position:absolute;right:0;top:0;width:14px;height:14px;
+  background:var(--glass-strong);
+  clip-path:polygon(0 0,100% 0,100% 100%);
+  opacity:.85;
+}
+@media (prefers-reduced-motion: reduce){
+  .hello-title::after{animation:none !important}
+}
+/* ===== GLITCH PASS (small, periodic — base design untouched) ===== */
+/* RGB-split glitch layers on HELLO!: idle almost always, brief slice bursts */
+.hello-title .hl{position:relative;display:inline-block}
+.hello-title .hl::before,.hello-title .hl::after{
+  content:attr(data-text);
+  position:absolute;inset:0;z-index:1;
+  background:none;-webkit-background-clip:initial;background-clip:initial;
+  text-shadow:none;filter:none;
+  opacity:0;pointer-events:none;
+}
+.hello-title .hl::before{color:#ff3860;-webkit-text-fill-color:#ff3860;animation:glitchA 4.8s steps(1,end) infinite}
+.hello-title .hl::after{color:var(--sky);-webkit-text-fill-color:var(--sky);animation:glitchB 4.8s steps(1,end) infinite .14s}
+@keyframes glitchA{
+  0%,84%,100%{opacity:0;transform:translate(0,0);clip-path:inset(0 0 0 0)}
+  85%{opacity:.8;transform:translate(-4px,2px);clip-path:inset(8% 0 62% 0)}
+  87%{opacity:.8;transform:translate(3px,-1px);clip-path:inset(58% 0 10% 0)}
+  89%{opacity:.8;transform:translate(-2px,1px);clip-path:inset(32% 0 40% 0)}
+  91%{opacity:0;transform:translate(0,0);clip-path:inset(0 0 0 0)}
+}
+@keyframes glitchB{
+  0%,84%,100%{opacity:0;transform:translate(0,0);clip-path:inset(0 0 0 0)}
+  86%{opacity:.8;transform:translate(4px,-2px);clip-path:inset(48% 0 22% 0)}
+  88%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(14% 0 68% 0)}
+  90%{opacity:.8;transform:translate(2px,0);clip-path:inset(70% 0 4% 0)}
+  92%{opacity:0;transform:translate(0,0);clip-path:inset(0 0 0 0)}
+}
+/* hovering the title makes the glitch run fast, like a glitching game logo */
+.hello-title:hover .hl::before{animation:glitchA .45s steps(1,end) infinite}
+.hello-title:hover .hl::after{animation:glitchB .45s steps(1,end) infinite .07s}
+/* CRT scanlines + a slow light sweep over the standing illustration */
+.hero-figure .fig-frame{position:relative}
+.hero-figure .fig-frame::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(7,26,51,.08) 0 1px, transparent 1px 4px);
+}
+.hero-figure .fig-frame::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:16%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(0,191,255,.16),transparent);
+  animation:scanSweep 6.5s linear infinite;
+}
+@keyframes scanSweep{from{transform:translateY(-130%)}to{transform:translateY(760%)}}
+/* section headings: faint RGB split on hover */
+.section .wrap > h2{transition:text-shadow .15s ease}
+.section .wrap > h2:hover{text-shadow:2px 0 0 rgba(255,56,96,.40),-2px 0 0 rgba(0,191,255,.50)}
+/* main buttons: one quick glitch jitter on hover */
+@keyframes btnGlitch{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-2px,1px)}
+  50%{transform:translate(2px,-1px)}
+  75%{transform:translate(-1px,0)}
+  100%{transform:translate(0,0)}
+}
+.btn-main:hover,.portfolio-btn:hover{animation:btnGlitch .28s steps(2,end) 1}
+@media (prefers-reduced-motion: reduce){
+  .hello-title .hl::before,.hello-title .hl::after,
+  .hero-figure .fig-frame::before,
+  .btn-main:hover,.portfolio-btn:hover{animation:none !important}
+  .section .wrap > h2:hover{text-shadow:none}
+}
+/* ===== PRICE COMPARISON PASS (compare at a glance) ===== */
+/* overview panel on the price index */
+.compare-panel{margin-top:18px;padding:24px 26px 20px;border-top:4px solid var(--blue)}
+.compare-panel h3{margin:0 0 6px;font-size:1.12rem;font-weight:900;letter-spacing:.02em;color:var(--navy)}
+.compare-lead{margin:0 0 16px;color:var(--muted);font-size:.93rem}
+.compare-lead b{color:var(--ink)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{border:1px solid var(--hair);border-radius:6px;background:var(--glass-strong);padding:16px 18px 8px}
+.compare-card .compare-tag{display:inline-block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.92rem;color:#fff;background:var(--navy);padding:4px 12px;border-radius:3px;letter-spacing:.04em;margin-bottom:12px}
+.compare-card.is-clip .compare-tag{background:var(--blue)}
+.compare-card dl{margin:0}
+.compare-card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px dashed var(--hair)}
+.compare-card dl div:last-child{border-bottom:none}
+.compare-card dt{font-size:.88rem;color:var(--muted);flex:1}
+.compare-card dd{margin:0;font-weight:700;font-size:.96rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.compare-card dd small{display:block;font-size:.76rem;font-weight:500;color:var(--blue-deep)}
+.compare-foot{margin:14px 0 4px;font-size:.88rem;color:var(--muted)}
+.compare-foot b{color:var(--blue-deep)}
+/* what each editing tier includes */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 16px}
+@media(max-width:760px){.tier-grid{grid-template-columns:1fr}}
+.tier-card{position:relative;border:1px solid var(--hair);border-radius:6px;background:var(--glass-strong);padding:14px 16px 10px}
+.tier-card.is-standard{border-color:var(--blue);box-shadow:4px 4px 0 rgba(0,191,255,.18)}
+.tier-card b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.98rem;margin-bottom:8px}
+.tier-card ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+.tier-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--hair)}
+.tier-card li:last-child{border-bottom:none}
+.tier-card li span{color:var(--muted)}
+.tier-card li .mark{font-weight:700;color:var(--blue-deep)}
+.tier-card li .mark.off{color:var(--muted);font-weight:500}
+.tier-badge{position:absolute;top:-10px;right:12px;background:var(--blue);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:3px}
+/* basic price tables: zebra rows + highlighted standard column */
+table.price.basic-table{table-layout:fixed}
+table.price.basic-table th:first-child{width:22%}
+table.price.basic-table th.num{width:26%}
+table.price.basic-table tbody tr:nth-child(even){background:rgba(0,102,230,.035)}
+table.price.basic-table th:nth-child(4),table.price.basic-table td:nth-child(4){background:rgba(0,191,255,.09)}
+table.price.basic-table thead th:nth-child(4){background:#0d4d8f;color:#fff}
+table.price.basic-table td.num{font-size:1.06rem;letter-spacing:.01em}
+table.price.basic-table td.num:first-of-type{font-size:1.06rem}
+@media (prefers-color-scheme: dark){
+  table.price.basic-table tbody tr:nth-child(even){background:rgba(99,216,255,.05)}
+  table.price.basic-table th:nth-child(4),table.price.basic-table td:nth-child(4){background:rgba(99,216,255,.10)}
+  table.price.basic-table thead th:nth-child(4){background:#1d5fa8}
+  .compare-card dd small{color:var(--sky)}
+  .compare-foot b{color:var(--sky)}
+}
+@media(max-width:640px){
+  table.price.basic-table tr{background:var(--glass-strong)}
+  table.price.basic-table td:nth-child(4){background:rgba(0,191,255,.10);border-radius:4px;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+  .compare-panel{padding:20px 18px 14px}
+  .compare-card dd{white-space:normal}
+}
+/* per-video price + savings inside monthly tables */
+.per{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.save{display:inline-block;margin-top:4px;background:rgba(14,159,110,.12);color:#0b7a55;border:1px solid rgba(14,159,110,.35);font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+@media (prefers-color-scheme: dark){.save{color:#5eead4;border-color:rgba(94,234,212,.35);background:rgba(14,159,110,.18)}}
+table.price.monthly-table td.num{font-size:1.05rem}
+/* monthly plan letter badges (A-D) */
+.plan-badge{display:inline-flex;align-items:center;justify-content:center;width:1.75em;height:1.75em;margin-right:9px;background:var(--blue-deep);color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif;font-size:1.02rem;font-weight:700;border-radius:3px;vertical-align:-.5em;box-shadow:3px 3px 0 rgba(0,191,255,.3)}
+@media (prefers-color-scheme: dark){.plan-badge{background:#123a6b}}
+/* clip basic table: same full-edit highlight column as the regular table */
+@media(max-width:640px){
+  table.price.monthly-table td.num{flex-wrap:wrap;row-gap:2px}
+  table.price.monthly-table td.num .per{flex:1 1 100%;text-align:right;order:3}
+  table.price.monthly-table td.num .save{order:4;margin-left:auto}
+}
+/* ===== COMPACT PASS (tighter spacing across the whole page) ===== */
+.hero{padding-top:54px;padding-bottom:4px}
+.hero h1{margin-bottom:16px}
+.hero-about-text p{margin-bottom:9px}
+.feature-panel{margin-top:16px;padding-top:2px;padding-bottom:2px}
+.feature-panel li{padding:9px 0}
+.hero-points{margin-bottom:20px}
+.hero-bottom{margin-top:20px}
+.hero-bottom .hero-points{margin-bottom:16px}
+.section{padding-top:36px;padding-bottom:4px}
+.section .sub{margin-bottom:16px}
+h3.block{margin:22px 0 10px}
+.aud-grid{gap:14px}
+.aud-card{padding:18px 20px;gap:7px}
+.compare-panel{margin-top:12px;padding:16px 20px 12px}
+.compare-card{padding:12px 16px 6px}
+.compare-card dl div{padding:5px 0}
+.compare-foot{margin-top:10px}
+.rate-head{padding:15px 24px}
+.rate-body{padding:6px 24px 18px}
+table.price th,table.price td{padding:9px 13px}
+.tier-grid{gap:10px;margin:10px 0 12px}
+.tier-card{padding:11px 14px 7px}
+.tier-card li{padding:3px 0}
+.delivery-grid{gap:12px}
+.delivery-card{padding:13px 10px 11px}
+.delivery-card .d-days b{font-size:2.15rem}
+.flow li{padding:16px 18px}
+.flow .n{margin-bottom:7px}
+.guide-box{padding:16px 20px}
+.guide-box li{margin-bottom:4px}
+.mat-list{gap:7px 26px}
+.faq-list{gap:9px}
+.faq-item summary{padding:9px 0}
+.faq-item p{margin-bottom:11px}
+.contact-dest{padding:14px 20px;margin-bottom:14px}
+.contact-form{padding:22px 22px}
+.form-grid{gap:14px 18px}
+.form-actions{margin-top:18px}
+.pixel-strip{margin-top:18px}
+.pixel-strip.before-footer{margin-top:26px}
+footer.site{padding:30px 0 22px}
+@media(max-width:640px){
+  .rate-body{padding-left:14px;padding-right:14px}
+  .contact-form{padding:20px 16px}
+}
+/* ===== CHILL PASS (slow, laid-back sway for the room illustration) ===== */
+@keyframes chillSway{
+  0%,100%{transform:translateY(0) scale(1.03)}
+  50%{transform:translateY(-5px) scale(1.03)}
+}
+.hero-figure .fig-frame img{animation:chillSway 7s ease-in-out infinite;transform-origin:50% 60%;image-rendering:pixelated}
+.hero-figure:hover .fig-frame img{animation-duration:4.5s}
+@media (prefers-reduced-motion: reduce){
+  .hero-figure .fig-frame img{animation:none !important}
+}
+/* ===== NO BACKGROUND (illustration only) ===== */
+/* おばけの後ろにあった枠・ガラス面・スキャンライン・影をすべて外し、透明のままページに浮かぶ表示にする */
+.hero-figure .fig-frame{
+  background:transparent !important;
+  background-image:none !important;
+  border:none !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  overflow:visible !important;
+}
+.hero-figure .fig-frame::before,
+.hero-figure .fig-frame::after{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+}
+.hero-figure:hover .fig-frame{
+  transform:none !important;
+  box-shadow:none !important;
+}
+.hero-figure img{
+  background:transparent !important;
+  object-fit:contain !important;
+}
+.hero-figure::before,
+.hero-figure::after{
+  content:none !important;
+  display:none !important;
+}
+/* ===== CALM PASS — AI感を減らす: 装飾・動き・グラデーションを落とし、素直な見た目に ===== */
+/* 色はフラットに、カードは白地＋細い罫＋小さな影だけ。動きは止める */
+:root{
+  --glass:#ffffff;
+  --glass-strong:#ffffff;
+  --glass-line:rgba(7,20,38,.14);
+  --shadow:0 1px 4px rgba(7,26,51,.08);
+  --shadow-sm:0 1px 3px rgba(7,26,51,.07);
+  --radius:8px;
+}
+body{background:#fcfdfe}
+body::before{display:none}
+.glass{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:var(--shadow);
+}
+/* 浮遊する幾何学装飾とチェッカーボード帯を外す */
+.geo,.pixel-strip{display:none !important}
+.hero::before,.hero::after{display:none}
+.section .wrap::before{display:none}
+/* ヘッダーは紺のベタ塗り1色に */
+header.site{
+  background:#0a2242;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.nav a.cta{box-shadow:none}
+/* 見出し周りの装飾を落とす */
+.kicker{
+  background:none;
+  color:var(--blue-deep);
+  clip-path:none;
+  padding:0;
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.14em;
+}
+.kicker::before{width:8px;height:8px;background:var(--blue);box-shadow:none}
+.kicker::after{content:none;display:none}
+.section .wrap > h2{
+  font-size:clamp(1.7rem,4vw,2.2rem);
+  letter-spacing:0;
+}
+.section .wrap > h2::before{display:none}
+.section .wrap > h2:hover{text-shadow:none}
+/* HELLO! はグラデーション文字をやめてベタ色に。点滅カーソルとグリッチも外す */
+.hero{padding-top:56px}
+.hero h1{
+  font-size:clamp(2.5rem,6.5vw,3.7rem);
+  line-height:1.15;
+  letter-spacing:0;
+  margin-bottom:18px;
+}
+.hello-title .hl{
+  background:none;
+  -webkit-background-clip:initial;
+  background-clip:initial;
+  color:var(--navy);
+  -webkit-text-fill-color:currentColor;
+  filter:none;
+  animation:none;
+}
+.hero h1 .hl{color:var(--navy);-webkit-text-fill-color:var(--navy)}
+.hello-title .hl::before,.hello-title .hl::after{display:none}
+.hello-title::after{display:none}
+/* 入場アニメーションと浮遊アニメーションを止める */
+.hero .kicker,.hero-tag,.hello-title,.hero-sub,.hero-about-text,.hero-figure,
+.hero .feature-panel,.hero-bottom{animation:none}
+.hero-tag i,.sb-top i{animation:none}
+.hero-figure .fig-frame img{animation:none;transform:none}
+.anim-ready .reveal.inview{animation:none}
+/* ボタンはベタ塗り。光沢スイープとホバーの跳ね・グリッチを外す */
+.portfolio-btn,.btn-main{
+  background:var(--blue);
+  box-shadow:none;
+  letter-spacing:.02em;
+}
+.portfolio-btn:hover,.btn-main:hover{
+  background:var(--blue-deep);
+  transform:none;
+  box-shadow:none;
+  animation:none;
+}
+.portfolio-btn::after,.btn-main::after{display:none}
+.btn-ghost{background:#fff;box-shadow:none}
+.btn-ghost:hover{background:#eef5fd;transform:none}
+/* カード類: ホバーで浮かせない。太い上罫とオフセット影を細く */
+.aud-card{border-top-width:2px}
+.aud-card:hover,.delivery-card:hover,.guide-box:hover,.flow li:hover,.work-card:hover{
+  transform:none;
+  box-shadow:var(--shadow);
+}
+.aud-ic{box-shadow:none}
+.portfolio-card,.guide-box,.contact-form,.flow li,.contact-dest{border-top:1px solid var(--glass-line)}
+.contact-dest::before{display:none}
+.delivery-card::before{height:3px;background:var(--blue)}
+.feature-panel{border-top:1px solid var(--glass-line)}
+.feature-panel .fm{box-shadow:none;background:var(--blue)}
+.hero-points li{border-left:1px solid var(--glass-line);box-shadow:none;border-radius:8px}
+.tier-card.is-standard{box-shadow:none}
+.work-card .w-meta{border-top:1px solid var(--hair)}
+/* カード内の飾り（丸・菱形・斜線帯など）を外す */
+.aud-card::before,.aud-card::after,.guide-box::after,.about-card::after,
+.portfolio-card::before,.portfolio-card::after,
+.contact-form::before,.contact-form::after,
+.work-card .thumb::after,.rate-head::after{display:none}
+footer.site::before{display:none}
+/* 料金表ヘッダー: グラデーションとドット柄をやめてベタ塗りに */
+.rate-head{background:#0d2f57;background-image:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.rate-head::before{display:none}
+/* ステータスバッジ: 切り欠きとドロップシャドウを外して普通のカードに */
+.status-badge{
+  clip-path:none;
+  filter:none;
+  box-shadow:var(--shadow);
+  border:1px solid var(--glass-line);
+  border-top:3px solid var(--ok);
+  border-radius:8px;
+}
+/* ドット絵フォントのギミックを通常フォントに戻す */
+.sb-top,.faq-item summary::before,.delivery-card .d-days b,.flow .n,.plan-badge{
+  font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+}
+.faq-item summary::before{box-shadow:none}
+.flow .n{box-shadow:none}
+.plan-badge{box-shadow:none}
+.flow .n,.flow li.flow-start .n{clip-path:none;border-radius:8px}
+/* ナビと戻るリンクのゲーム風カーソル矢印を外す */
+.nav a::before{display:none}
+.nav a{padding-left:13px}
+.backlink::before{display:none}
+/* 入力欄フォーカスのオフセット影を普通のリングに */
+.field input:focus,.field select:focus,.field textarea:focus{
+  box-shadow:0 0 0 3px rgba(0,140,230,.18);
+}
+.radio-row label.chip:has(input:checked){box-shadow:none}
+@media (prefers-color-scheme: dark){
+  :root{
+    --glass:#0c1e36;
+    --glass-strong:#0e2240;
+    --glass-line:rgba(255,255,255,.15);
+    --shadow:0 1px 4px rgba(0,0,0,.35);
+    --shadow-sm:0 1px 3px rgba(0,0,0,.3);
+  }
+  body{background:#081627}
+  header.site{background:#060f1e}
+  .kicker{background:none;color:#9cc8ff}
+  .btn-ghost{background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.06)}
+  .rate-head{background:#0a2547}
+  .status-badge{filter:none;box-shadow:var(--shadow)}
+}
+/* ===== FIX PASS (about alignment / tachie rebuild / basic price spacing / motion kept) ===== */
+/* --- About: hero uses the exact same horizontal grid as every other section --- */
+.hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.hero-grid>*{min-width:0}
+/* figure column: image at natural aspect (no square crop), badge in flow under it
+   instead of absolutely overlapping the hem and drifting sideways */
+.hero-figure{display:flex;flex-direction:column;align-items:center;width:100%;max-width:300px;justify-self:end}
+.hero-figure .fig-frame{width:100%;line-height:0}
+.hero-figure img{
+  aspect-ratio:auto;width:100%;height:auto;object-fit:contain;image-rendering:pixelated;
+  filter:drop-shadow(0 14px 16px rgba(11,79,174,.16));
+  animation:ghostFloat 6s ease-in-out infinite;
+}
+@keyframes ghostFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.status-badge{position:static;transform:none;left:auto;bottom:auto;width:100%;max-width:300px;margin-top:20px}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{justify-self:center;margin:0 auto}
+}
+@media(max-width:640px){
+  /* was padding-left:30px — 10px further right than every other section */
+  .hero{padding:52px 20px 8px}
+}
+/* --- Motion kept: gentle entrance, scroll reveal, hover lift (no glitch, no gradients) --- */
+.hero .kicker,.hero-tag,.hello-title,.hero-sub,.hero-about-text,.hero-figure{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) both}
+.hero-tag{animation-delay:.08s}
+.hello-title{animation-delay:.16s}
+.hero-sub{animation-delay:.26s}
+.hero-about-text{animation-delay:.36s}
+.hero-figure{animation-delay:.3s}
+.hero .feature-panel{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) .48s both}
+.hero-bottom{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) .6s both}
+.sb-top i{animation:pulseDot 2.2s ease-in-out infinite}
+.anim-ready .reveal.inview{animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both}
+.aud-card,.delivery-card,.guide-box,.flow li,.work-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.aud-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(7,26,51,.12)}
+.delivery-card:hover,.guide-box:hover,.flow li:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(7,26,51,.10)}
+.work-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(7,26,51,.12)}
+.portfolio-btn,.btn-main,.btn-ghost{transition:transform .3s ease,background .3s ease,box-shadow .3s ease}
+.portfolio-btn:hover,.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(7,26,51,.14)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.feature-panel li{transition:transform .3s ease}
+.feature-panel li:hover{transform:translateX(4px)}
+@media (prefers-color-scheme: dark){
+  .hero-figure img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+  .aud-card:hover,.work-card:hover{box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .delivery-card:hover,.guide-box:hover,.flow li:hover{box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .portfolio-btn:hover,.btn-main:hover{box-shadow:0 8px 18px rgba(0,0,0,.35)}
+}
+/* --- Basic price: airier rows, even columns, one consistent highlight --- */
+#price .rate-body h3.block{margin:30px 0 14px}
+#price .rate-body h3.block:first-child{margin-top:18px}
+.tier-grid{gap:14px;margin:18px 0 22px}
+.tier-card{padding:18px 18px 12px}
+.tier-card b{margin-bottom:10px}
+.tier-card li{padding:7px 0}
+.tier-badge{top:-11px}
+#price .price-wrap{margin:0 0 10px}
+table.price.basic-table th,table.price.basic-table td{padding:16px 18px}
+table.price.basic-table thead th{padding-top:13px;padding-bottom:13px;font-size:.92rem;letter-spacing:.03em}
+table.price.basic-table th:first-child{width:24%}
+table.price.basic-table th.num{width:25.33%}
+table.price.basic-table td.num{font-size:1.08rem}
+table.price.basic-table tbody tr:nth-child(even){background:rgba(0,102,230,.028)}
+table.price.basic-table td:nth-child(4){background:rgba(0,140,230,.08)}
+table.price.basic-table tbody tr:nth-child(even) td:nth-child(4){background:rgba(0,140,230,.11)}
+#price .note{line-height:1.85;margin-top:12px}
+@media (prefers-color-scheme: dark){
+  table.price.basic-table tbody tr:nth-child(even){background:rgba(99,216,255,.045)}
+  table.price.basic-table td:nth-child(4){background:rgba(99,216,255,.10)}
+  table.price.basic-table tbody tr:nth-child(even) td:nth-child(4){background:rgba(99,216,255,.13)}
+}
+@media(max-width:640px){
+  .tier-grid{margin:14px 0 18px}
+  /* was negative side margins pulling the highlighted cell wider than the card */
+  table.price.basic-table td:nth-child(4){margin:0;padding:6px 8px;border-radius:6px}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-figure img{animation:none !important}
+}
+/* ===== ABOUT WIDTH FIX (PC): hero is itself .wrap, but its padding shorthand
+   zeroed the side padding, so About ran 20px wider on both sides than every
+   other section. Restore the same 20px inset as .wrap. ===== */
+.hero{padding-left:20px;padding-right:20px}
+/* ===== SMOOTH PASS: おばけをなめらかに — ドット絵用の pixelated 指定を外し、滑らかな曲線で表示 ===== */
+.hero-figure img,.hero-figure .fig-frame img{image-rendering:auto}
+/* ===== MOBILE FIX PASS: スマホ版のUIずれ調整 ===== */
+/* iOSの自動文字拡大でレイアウトがずれないようにし、横方向のはみ出しを断つ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+/* 作品カード: スマホでは横スクロールで見切れる形をやめ、2列グリッドに組み替える */
+@media(max-width:760px){
+  .works-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0;scroll-snap-type:none}
+  .work-card{flex:none;width:auto;min-width:0}
+  .work-card .w-meta{padding:10px 12px 12px}
+}
+@media(max-width:640px){
+  /* 土台の左右余白を全セクション共通の16pxに統一（ヒーローも同じ値にする） */
+  .wrap{padding:0 16px}
+  .hero{padding:44px 16px 8px}
+  /* ヘッダー: リンクを小さく均等に並べ直し、お問い合わせは独立した1行に。
+     バラバラな3段組と、行ごとの左端のずれを解消する */
+  .nav{gap:4px 2px;padding:10px 12px;justify-content:flex-start}
+  .nav a{font-size:.83rem;padding:8px 9px;letter-spacing:.01em}
+  .nav a.cta{flex:1 0 100%;text-align:center;margin:5px 0 1px;padding:11px 16px}
+  /* 固定ヘッダーの実高さ（約128px）に合わせ、アンカー先の見出しが隠れないようにする */
+  section{scroll-margin-top:146px}
+  /* ヒーロー: おばけとステータスバッジを少し小さくして中央に収める */
+  .hero-figure{max-width:262px}
+  .status-badge{max-width:262px}
+  .feature-panel{padding:6px 18px}
+  .hero-ctas .portfolio-btn,.hero-ctas .btn-ghost{flex:1 1 100%;justify-content:center;text-align:center}
+  /* 料金表ヘッダー: 補足文をタイトルの下に回し、右端の装飾と重ならないようにする */
+  .rate-head{padding:16px 18px}
+  .rate-head h2{font-size:1.2rem;line-height:1.45}
+  .rate-head span{display:block;margin-top:3px;font-size:.8rem;line-height:1.65}
+  .rate-body{padding:6px 16px 20px}
+  /* 月額プラン表: 「プラン」セルでバッジと文字が左右に離れて散らばらないよう、
+     ラベルは左、バッジ＋プラン名は右にひとまとまりで寄せる */
+  table.price.monthly-table td.cell{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+  table.price.monthly-table td.cell::before{margin-right:auto;flex:none}
+  table.price.monthly-table td.cell .plan-badge{flex:none;margin-right:0}
+  /* 料金セル: ラベルと金額が押し合ってずれないよう、ラベル側は縮ませない */
+  table.price td.num::before,table.price td.cell::before{flex:none}
+  table.price td.num{min-width:0}
+  .save{white-space:normal;line-height:1.5;text-align:center}
+  /* 納期カード: 2列でも数字と単位が窮屈にならない大きさに */
+  .delivery-card .d-days b{font-size:1.85rem}
+  .delivery-card{padding:13px 8px 11px}
+  /* フォーム: 入力欄を16pxにして、iOSでフォーカス時に画面が自動ズームしてずれるのを防ぐ */
+  .field input[type="text"],.field input[type="email"],.field input[type="url"],.field input[type="date"],
+  .field select,.field textarea,.form-result textarea{font-size:16px}
+  .radio-row label.chip{padding:9px 13px;font-size:.9rem}
+  /* FAQ: 質問文がバッジの横で窮屈に折れないよう余白を詰める */
+  .faq-item summary{gap:9px;font-size:.95rem}
+  .contact-dest{padding:14px 16px}
+}
+@media(max-width:380px){
+  .works-strip{grid-template-columns:1fr 1fr;gap:10px}
+  .delivery-grid{gap:10px}
+  .nav a{font-size:.8rem;padding:8px 7px}
+}
+/* ===== PIXEL PASS: おばけはドット絵に戻す — SMOOTH PASS の image-rendering:auto を打ち消し、ドットの粒をそのまま表示する ===== */
+.hero-figure img,.hero-figure .fig-frame img{image-rendering:pixelated}
+/* ===== MODE SWITCH / EDITOR PASS: 公開用⇔編集者用の切り替えと、その場で書き換える簡易編集 ===== */
+body{padding-bottom:118px}
+body.editor-on{padding-bottom:480px}
+@media(max-width:640px){body.editor-on{padding-bottom:740px}}
+.mode-bar{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:200;
+  bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);
+  width:min(700px,calc(100% - 20px));
+}
+.mode-card{
+  background:var(--glass-strong);
+  border:1px solid var(--glass-line);
+  border-radius:12px;
+  box-shadow:0 14px 34px rgba(7,26,51,.20);
+  padding:11px 14px;
+}
+.mode-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-label{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.08em;flex:none}
+.mode-seg{display:flex;gap:2px;padding:3px;border:1px solid var(--hair);border-radius:999px;background:rgba(0,102,230,.07)}
+.mode-seg button{
+  font:inherit;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.9rem;
+  border:none;background:transparent;color:var(--muted);cursor:pointer;
+  padding:7px 20px;border-radius:999px;min-height:2.4rem;line-height:1.2;
+}
+.mode-seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.mode-state{margin-left:auto;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:7px}
+.mode-state i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.mode-state.is-dirty{color:var(--ink);font-weight:700}
+.mode-state.is-dirty i{background:#d97706}
+.editor-panel{display:none;margin-top:11px;border-top:1px dashed var(--hair);padding-top:11px}
+body.editor-on .editor-panel{display:block}
+.editor-help{margin:0 0 11px;font-size:.86rem;color:var(--muted);line-height:1.7}
+.editor-help b{color:var(--ink)}
+.editor-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.editor-group:last-child{margin-bottom:0}
+.editor-group .g-label{font-size:.8rem;font-weight:700;color:var(--muted);flex:none;width:6.5em}
+.chip-btn{
+  font:inherit;font-size:.87rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--hair);border-radius:999px;background:var(--field);color:var(--ink);
+  padding:8px 15px;min-height:2.4rem;line-height:1.2;
+}
+.chip-btn:hover{border-color:var(--blue);color:var(--blue)}
+.chip-btn.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-save{
+  font:inherit;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;
+  background:var(--blue);color:#fff;border:none;border-radius:999px;padding:10px 22px;min-height:2.6rem;line-height:1.2;
+}
+.btn-save:hover{background:var(--blue-deep)}
+.btn-reset{
+  font:inherit;font-size:.87rem;font-weight:700;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:9px 16px;min-height:2.6rem;line-height:1.2;
+}
+.btn-reset:hover{color:var(--ink);border-color:var(--muted)}
+.editor-note{font-size:.78rem;color:var(--muted)}
+/* 編集できる場所の見た目 */
+body.editor-on [data-editable="true"]{
+  outline:1.5px dashed rgba(0,102,230,.45);outline-offset:2px;border-radius:2px;cursor:text;
+}
+body.editor-on [data-editable="true"]:hover{outline-color:var(--blue);background:rgba(0,140,230,.05)}
+body.editor-on [data-editable="true"]:focus{outline:2px solid var(--blue);outline-offset:2px;background:rgba(0,140,230,.06)}
+/* 画像の差し替え（編集者用）：おばけと作品サムネイルをタップで差し替え */
+body.editor-on .hero-figure .fig-frame,
+body.editor-on .work-card .thumb{outline:1.5px dashed rgba(0,102,230,.45);outline-offset:2px;cursor:pointer}
+body.editor-on .hero-figure .fig-frame:hover,
+body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
+.hero-figure img.user-img{image-rendering:auto}
+.work-card .thumb img.thumb-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+/* 受付ステータスの色替え（編集者用のクイック切替） */
+.status-badge.is-paused{border-top-color:#d97706}
+.status-badge.is-paused .sb-online{color:#d97706}
+.status-badge.is-paused .sb-top i{background:#d97706}
+.status-badge.is-full{border-top-color:#c0392b}
+.status-badge.is-full .sb-online{color:#c0392b}
+.status-badge.is-full .sb-top i{background:#c0392b}
+@media(max-width:640px){
+  .mode-card{padding:10px 12px}
+  .mode-seg{flex:1}
+  .mode-seg button{flex:1;padding:7px 8px}
+  .mode-state{margin-left:0;flex:1 0 100%}
+  .editor-group .g-label{width:100%}
+}
+@media (prefers-color-scheme: dark){
+  .mode-card{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  body.editor-on [data-editable="true"]:hover,body.editor-on [data-editable="true"]:focus{background:rgba(99,216,255,.07)}
+}
+/* ===== SINGLE GHOST PASS: 表情差分はなし。1枚絵のおばけが上下にふわふわ動くだけ ===== */
+/* 画像は本人が渡した原画シート(1230×1278)左の大きなおばけを原寸で切り出し、
+   白背景を透過して2倍に拡大した高解像度版(972×992、表示幅の約3倍)。
+   表示はスムーズ補間にして、ドットの粒が潰れずくっきり見えるようにする。
+   編集者用に画像を差し替えた場合は、その画像がそのまま上下に動く */
+.hero-figure .fig-frame img.tachie-img{
+  display:block;width:100%;height:auto;object-fit:contain;
+  image-rendering:auto;
+  filter:drop-shadow(0 14px 16px rgba(11,79,174,.16));
+  animation:ghostBob 3.6s ease-in-out infinite;
+}
+@keyframes ghostBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-color-scheme: dark){
+  .hero-figure .fig-frame img.tachie-img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-figure .fig-frame img.tachie-img{animation:none !important}
+}
+/* ===== MOBILE PRICE FIX PASS 2: スマホ料金表の二重枠と位置ずれを解消 ===== */
+/* 原因: 後段の .price-wrap ルールがモバイル用 border:none を上書きし、
+   外側 .glass の枠 + .price-wrap の枠 + 行カードの枠で三重に見えていた。
+   あわせてセルごとに左右パディングが違い、金額の右端が揃っていなかった。
+   ここで料金表だけを「外枠は1つ・行カードの枠は1つ・全セルの字位置は共通」に統一する */
+@media(max-width:640px){
+  /* --- 二重枠の解消: 残す枠は外側パネルと行カードだけ --- */
+  #price .price-wrap{
+    border:none !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    border-radius:0 !important;
+    overflow:visible !important;
+    margin:6px 0 2px !important;
+  }
+  #price .rate-body{box-shadow:none !important}
+  .tier-card,.tier-card.is-standard{box-shadow:none !important}
+  /* --- 表の土台: 幅いっぱい・左端を rate-body の余白に揃える --- */
+  table.price,table.price tbody{display:block !important;width:100% !important}
+  table.price tr{
+    display:block !important;width:100% !important;box-sizing:border-box;
+    margin:0 0 10px !important;padding:12px 14px 8px !important;
+    background:var(--glass-strong);
+    border:1px solid var(--hair) !important;border-radius:10px;
+    box-shadow:none !important;
+  }
+  table.price tr:last-child{margin-bottom:2px !important}
+  table.price th,table.price td{box-sizing:border-box}
+  /* --- カード内の字位置を全表で共通化（見出し行／金額行とも左右2pxで統一） --- */
+  table.price tbody td:first-child,
+  table.price.option-table tbody td:first-child{
+    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1rem;
+    padding:0 2px 8px !important;margin:0 0 4px !important;
+    border-bottom:1px dashed var(--hair) !important;
+  }
+  table.price td.num{
+    display:flex !important;justify-content:space-between;align-items:baseline;
+    gap:12px;width:100%;
+    padding:6px 2px !important;margin:0 !important;
+    text-align:right;white-space:normal;
+  }
+  table.price td.num::before,table.price td.cell::before{flex:0 0 auto;text-align:left}
+  /* 月額プラン行: ラベルは左、バッジ＋プラン名は右にひとまとまり（散らばり防止を維持） */
+  table.price td.cell{
+    display:flex !important;justify-content:flex-start;align-items:center;
+    gap:8px;width:100%;
+    padding:6px 2px !important;margin:0 !important;
+  }
+  table.price.monthly-table td.cell::before{margin-right:auto}
+  table.price.monthly-table td.cell .plan-badge{flex:0 0 auto;margin-right:0}
+  /* 月額の「1本あたり」: 金額の下に割引ピルを右寄せで改行（押し合いによるずれ防止） */
+  table.price.monthly-table td.num{flex-wrap:wrap}
+  table.price.monthly-table td.num .save{margin-left:auto;white-space:normal;text-align:center}
+  /* 基本料金の強調列（フル編集）: 他の行と同じ字位置のまま背景だけ付ける */
+  table.price.basic-table td:nth-child(4){
+    background:rgba(0,140,230,.09);
+    border-radius:6px;
+    padding:6px 2px !important;margin:0 !important;
+  }
+  /* オプション表: 金額行にも「料金」ラベルを付け、他の表と同じ左右配置にする */
+  table.price.option-table td.num::before{
+    content:"料金";font-size:.83rem;font-weight:500;color:var(--muted);
+  }
+  table.price.option-table td.num{color:var(--blue-deep)}
+  /* --- 見出し・ティアカード・注記の左端を揃える --- */
+  #price .rate-body{padding:8px 16px 20px !important}
+  #price .rate-body h3.block{margin:24px 0 10px}
+  #price .rate-body h3.block:first-child{margin-top:14px}
+  .tier-grid{gap:10px;margin:14px 0 18px}
+  .tier-card{padding:14px 14px 8px}
+  /* 「月額の基準」バッジ: カードの外にはみ出して上のカードと重ならないよう内側へ */
+  .tier-badge{top:10px;right:12px}
+  .tier-card.is-standard b{padding-right:92px}
+}
+@media(max-width:640px) and (prefers-color-scheme: dark){
+  table.price.basic-table td:nth-child(4){background:rgba(99,216,255,.12)}
+}
+/* ===== MONTHLY ORDER PASS: 月額は通常料金の後ろへ／プラン表記は「バッジ＋尺（本数まで）」に統合 ===== */
+/* スマホではプランのセルが各カードの見出し行になるので、冗長な「プラン」ラベルは出さず、
+   バッジ＋「〜90秒（月10本まで）」を左寄せの見出しとして見せる */
+@media(max-width:640px){
+  table.price.monthly-table td.plan-cell::before{content:none !important}
+  table.price.monthly-table td.plan-cell{justify-content:flex-start !important}
+}
+</style>
+<style>
+#gh-download[disabled]{opacity:.55;cursor:wait}
+</style>
+<script>(function(){
+  try {
+    if (window.__fwaSpacesAudioControlInstalled) return;
+    window.__fwaSpacesAudioControlInstalled = true;
+    window.__fwaSpacesAudioCtxs = window.__fwaSpacesAudioCtxs || [];
+    ['AudioContext','webkitAudioContext'].forEach(function(name){
+      var AC = window[name];
+      if (typeof AC !== 'function' || AC.__fwaPatched) return;
+      AC.__fwaPatched = true;
+      window[name] = new Proxy(AC, {
+        construct: function(target, args, newTarget){
+          var ctx = Reflect.construct(target, args, newTarget);
+          try { window.__fwaSpacesAudioCtxs.push(ctx); } catch(e){}
+          return ctx;
+        }
+      });
+    });
+    window.__fwaSpacesSetAudioPaused = function(paused){
+      if (paused){ try{ if (window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
+      try {
+        var media = document.querySelectorAll('video,audio');
+        if (paused){
+          var autoPaused = [];
+          for (var i=0;i<media.length;i++){
+            if (!media[i].paused){ try{ media[i].pause(); autoPaused.push(media[i]); }catch(e){} }
+          }
+          window.__fwaSpacesAutoPausedMedia = autoPaused;
+        } else {
+          var prev = window.__fwaSpacesAutoPausedMedia || [];
+          for (var k=0;k<prev.length;k++){
+            try{ var pr = prev[k].play(); if (pr && pr.catch) pr.catch(function(){}); }catch(e){}
+          }
+          window.__fwaSpacesAutoPausedMedia = [];
+        }
+      } catch(e){}
+      try {
+        var ctxs = window.__fwaSpacesAudioCtxs || [];
+        for (var j=0;j<ctxs.length;j++){
+          try {
+            if (paused){ if (ctxs[j].state === 'running') ctxs[j].suspend(); }
+            else { if (ctxs[j].state === 'suspended') ctxs[j].resume(); }
+          } catch(e){}
+        }
+      } catch(e){}
+    };
+  } catch(e){}
+})();</script><script>(function(){
+  try {
+    if (window.__fwaSpacesTtsInstalled) return;
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance) return;
+    window.__fwaSpacesTtsInstalled = true;
+
+    function bridge(){ return window._fwaSpacesTts; }
+    function token(){ return typeof __fbAndroidBridgeAuthToken !== 'undefined' ? __fbAndroidBridgeAuthToken : ''; }
+
+    var utterances = {};
+    var seq = 0;
+    var voices = [];
+
+    function Utterance(text){
+      this.text = text || '';
+      this.lang = '';
+      this.voice = null;
+      this.volume = 1;
+      this.rate = 1;
+      this.pitch = 1;
+      this.onstart = null; this.onend = null; this.onerror = null;
+      this.onpause = null; this.onresume = null; this.onboundary = null; this.onmark = null;
+      this._listeners = {};
+    }
+    Utterance.prototype.addEventListener = function(type, cb){
+      (this._listeners[type] = this._listeners[type] || []).push(cb);
+    };
+    Utterance.prototype.removeEventListener = function(type, cb){
+      var a = this._listeners[type]; if(!a) return;
+      var i = a.indexOf(cb); if(i>=0) a.splice(i,1);
+    };
+    Utterance.prototype._emit = function(type){
+      var ev; try { ev = new Event(type); } catch(e){ ev = {type:type}; }
+      var h = this['on'+type]; if (typeof h === 'function'){ try{ h.call(this, ev); }catch(e){} }
+      var a = this._listeners[type];
+      if (a){ for (var i=0;i<a.length;i++){ try{ a[i].call(this, ev); }catch(e){} } }
+    };
+
+    function Voice(o){
+      this.voiceURI = o.voiceURI; this.name = o.name; this.lang = o.lang;
+      this.localService = !!o.localService; this['default'] = !!o['default'];
+    }
+
+    var synth = {
+      pending: false,
+      speaking: false,
+      paused: false,
+      onvoiceschanged: null,
+      speak: function(u){
+        if (!u) return;
+        var id = 'u' + (++seq);
+        u._id = id;
+        utterances[id] = u;
+        synth.pending = true;
+        var voiceName = (u.voice && u.voice.name) ? u.voice.name : '';
+        var br = bridge();
+        try {
+          if (br && br.speak) {
+            br.speak(token(), id, String(u.text||''), String(u.lang||''), voiceName,
+              Number(u.rate)||1, Number(u.pitch)||1, (u.volume==null?1:Number(u.volume)));
+          }
+        } catch(e){ synth.pending = false; }
+      },
+      cancel: function(){
+        synth.pending = false; synth.speaking = false; synth.paused = false;
+        utterances = {};
+        var br = bridge(); try { if (br && br.cancel) br.cancel(token()); } catch(e){}
+      },
+      pause: function(){
+        synth.paused = true;
+        var br = bridge(); try { if (br && br.cancel) br.cancel(token()); } catch(e){}
+      },
+      resume: function(){ synth.paused = false; },
+      getVoices: function(){
+        if (!voices.length){ var br = bridge(); try { if (br && br.requestVoices) br.requestVoices(token()); } catch(e){} }
+        return voices.slice();
+      }
+    };
+
+    window.__fwaSpacesTtsEvent = function(id, type){
+      var u = utterances[id];
+      if (type === 'start'){ synth.pending = false; synth.speaking = true; }
+      else if (type === 'end' || type === 'error'){ synth.pending = false; synth.speaking = false; delete utterances[id]; }
+      if (u) u._emit(type);
+    };
+    window.__fwaSpacesTtsSetVoices = function(jsonStr){
+      try {
+        var arr = JSON.parse(jsonStr) || [];
+        voices = arr.map(function(o){ return new Voice(o); });
+        if (typeof synth.onvoiceschanged === 'function'){ try{ synth.onvoiceschanged(); }catch(e){} }
+        try { window.dispatchEvent(new Event('voiceschanged')); } catch(e){}
+      } catch(e){}
+    };
+
+    window.SpeechSynthesisUtterance = Utterance;
+    window.speechSynthesis = synth;
+
+    var br = bridge(); try { if (br && br.requestVoices) br.requestVoices(token()); } catch(e){}
+  } catch(e){}
+})();</script><script>(function() {
+  if (window !== window.top || !window._fwaSpacesShare || window.__hatchSpacesShareInstalled) return;
+  window.__hatchSpacesShareInstalled = true;
+  var originalShare = navigator.share ? navigator.share.bind(navigator) : null;
+  var originalCanShare = navigator.canShare ? navigator.canShare.bind(navigator) : null;
+  var chatPromptLinkPrefix = 'https://muse.ai/chat?prompt=';
+  var pending = null;
+  function finish(request, error) {
+    if (pending !== request) return;
+    pending = null;
+    clearTimeout(request.timeout);
+    if (request.reader.readyState === FileReader.LOADING) request.reader.abort();
+    if (error) request.reject(error); else request.resolve();
+  }
+  window.__fwaSpacesResolveShare = function(json) {
+    var result;
+    try { result = JSON.parse(json); } catch (error) { return; }
+    if (!pending || result.id !== pending.id) return;
+    finish(pending, result.error ? new DOMException('Unable to share file', result.error) : null);
+  };
+  function storyLink(value) {
+    return value.indexOf(chatPromptLinkPrefix) === 0 ? value : null;
+  }
+  function shareableFile(data) {
+    var files = data && data.files;
+    var file = files && files.length === 1 ? files[0] : null;
+    return file instanceof File &&
+      (file.type.indexOf('image/') === 0 || file.type.indexOf('video/') === 0) &&
+      file.size > 0 && file.size <= 26214400 ? file : null;
+  }
+  navigator.canShare = function(data) {
+    if (window._fwaSpacesShare && shareableFile(data)) return true;
+    return originalCanShare ? originalCanShare(data) : false;
+  };
+  navigator.share = function(data) {
+    var file = shareableFile(data);
+    if (!file || !window._fwaSpacesShare) {
+      return originalShare ? originalShare(data) :
+        Promise.reject(new DOMException('Share is not supported', 'NotSupportedError'));
+    }
+    if (!navigator.userActivation || !navigator.userActivation.isActive) {
+      return Promise.reject(new DOMException('Sharing requires a user gesture', 'NotAllowedError'));
+    }
+    if (pending) return Promise.reject(new DOMException('A share is in progress', 'InvalidStateError'));
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      var id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+      var request = {id: id, reader: reader, resolve: resolve, reject: reject};
+      pending = request;
+      function startTimeout() {
+        clearTimeout(request.timeout);
+        request.timeout = setTimeout(function() {
+          finish(request, new DOMException('Share timed out', 'AbortError'));
+        }, 35000);
+      }
+      startTimeout();
+      reader.onload = function() {
+        if (pending !== request) return;
+        try {
+          startTimeout();
+          var token = typeof __fbAndroidBridgeAuthToken !== 'undefined' ? __fbAndroidBridgeAuthToken : '';
+          var message = {
+            type: file.type,
+            name: String(file.name || '').slice(0, 256),
+            title: String(data.title || document.title || '').slice(0, 256),
+            data: String(reader.result || '')
+          };
+          var link = data.url ? storyLink(String(data.url)) : null;
+          if (link) message.url = link;
+          var error = window._fwaSpacesShare.share(token, request.id, JSON.stringify(message));
+          if (error) finish(request, new DOMException('Unable to share file', error));
+        } catch (error) { finish(request, error); }
+      };
+      reader.onerror = reader.onabort = function() {
+        finish(request, reader.error || new DOMException('File read aborted', 'AbortError'));
+      };
+      try { reader.readAsDataURL(file); } catch (error) { finish(request, error); }
+    });
+  };
+})();</script><script>(function() {
+  try {
+    if (window.__fwaSpacesAuthPatched) {
+      return true;
+    }
+    window.__fwaSpacesAuthPatched = true;
+
+    var spacesRoutePrefix = "/spaces/v2/";
+    var nestedSpaceEndpoints = {
+      "action": true,
+      "actions": true,
+      "activities": true,
+      "activities_stream": true,
+      "action_stream": true
+    };
+
+    function resolveCurrentSpacePathPrefix() {
+      var currentPath = window.location.pathname || "";
+      if (currentPath.indexOf(spacesRoutePrefix) !== 0) {
+        return null;
+      }
+
+      var relativePath = currentPath.slice(spacesRoutePrefix.length);
+      var slashIndex = relativePath.indexOf("/");
+      if (slashIndex <= 0) {
+        return null;
+      }
+
+      return spacesRoutePrefix + relativePath.slice(0, slashIndex + 1);
+    }
+
+    function rewriteSpacesUrl(urlLike) {
+      if (!urlLike) {
+        return urlLike;
+      }
+
+      var url;
+      try {
+        url = new URL(String(urlLike), window.location.href);
+      } catch (e) {
+        return urlLike;
+      }
+
+      if (url.origin !== window.location.origin) {
+        return urlLike;
+      }
+
+      if (!url.pathname || url.pathname.indexOf(spacesRoutePrefix) !== 0) {
+        return urlLike;
+      }
+
+      var currentSpacePathPrefix = resolveCurrentSpacePathPrefix();
+      var relativePath = url.pathname.slice(spacesRoutePrefix.length);
+      if (
+        currentSpacePathPrefix &&
+        url.pathname.indexOf(currentSpacePathPrefix) !== 0 &&
+        relativePath &&
+        relativePath.indexOf("/") === -1 &&
+        nestedSpaceEndpoints[relativePath]
+      ) {
+        url.pathname = currentSpacePathPrefix + relativePath;
+      }
+
+      return url.toString();
+    }
+
+    function isSpacesOriginUrl(urlLike) {
+      try {
+        var u = new URL(String(urlLike), window.location.href);
+        return u.origin === window.location.origin &&
+               u.pathname &&
+               u.pathname.indexOf(spacesRoutePrefix) === 0;
+      } catch (e) { return false; }
+    }
+
+    // Non-GET Spaces-origin requests (POST/PUT/PATCH/DELETE — e.g. /actions,
+    // /actions_stream) can't ride the native GET-only shouldInterceptRequest proxy, so they
+    // are forwarded to the SpacesActionResponseBridge, which runs them over the VM_JWT
+    // transport (Noise). Sending them from the WebView directly would reach the VM through
+    // nginx/authd. GET/HEAD stay on the native proxy.
+    window.__fwaSpacesActionResolvers = window.__fwaSpacesActionResolvers || {};
+    // A random base per page load keeps a reply still in flight from before a reload from
+    // settling the reloaded page's request with the same id.
+    window.__fwaSpacesReqSeq = window.__fwaSpacesReqSeq || Math.floor(Math.random() * 1e9) * 1000;
+
+    function __fwaB64ToBytes(b64) {
+      var bin = atob(b64 || "");
+      var len = bin.length;
+      var bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function __fwaBytesToB64(bytes) {
+      var bin = "";
+      var CHUNK = 0x8000;
+      for (var i = 0; i < bytes.length; i += CHUNK) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+      }
+      return btoa(bin);
+    }
+
+    window.__fwaSpacesResolveAction = function(id, status, statusText, headersJson, bodyB64, ok, isError) {
+      var pending = window.__fwaSpacesActionResolvers[id];
+      if (!pending) return;
+      delete window.__fwaSpacesActionResolvers[id];
+      if (isError) {
+        pending.reject(new TypeError("Spaces bridge request failed"));
+        return;
+      }
+      try {
+        var headers = {};
+        try {
+          var parsed = JSON.parse(headersJson || "{}");
+          for (var k in parsed) {
+            if (Object.prototype.hasOwnProperty.call(parsed, k)) headers[k] = parsed[k];
+          }
+        } catch (e) {}
+        var resp = new Response(__fwaB64ToBytes(bodyB64), {
+          status: status,
+          statusText: statusText || "",
+          headers: headers,
+        });
+        pending.resolve(resp);
+      } catch (e) {
+        pending.reject(e);
+      }
+    };
+
+    function __fwaBridgeAvailable() {
+      return typeof _fwaSpacesActionResponse !== "undefined" &&
+        _fwaSpacesActionResponse &&
+        typeof _fwaSpacesActionResponse.sendRequest === "function";
+    }
+
+    function __fwaBlobViewerAvailable() {
+      return typeof _fwaSpacesBlobViewer !== "undefined" &&
+        _fwaSpacesBlobViewer &&
+        typeof _fwaSpacesBlobViewer.beginBlob === "function";
+    }
+
+    // A blob: URL is only resolvable in this document's context; a same-origin VM URL needs
+    // this WebView's auth (it 401s in an external browser). Both are resolved here — reading
+    // the bytes in-context — and handed to native, rather than forwarding the URL to a
+    // separate browser. Truly external URLs are left for the caller to open in WowBrowser.
+    function __fwaIsDocumentLocalUrl(urlLike) {
+      return /^(blob|data):/i.test(String(urlLike));
+    }
+
+    function __fwaShouldViewNatively(urlLike) {
+      try {
+        if (__fwaIsDocumentLocalUrl(urlLike)) return true;
+        var u = new URL(String(urlLike), window.location.href);
+        return (u.protocol === "http:" || u.protocol === "https:") &&
+          u.origin === window.location.origin;
+      } catch (e) { return false; }
+    }
+
+    var __FWA_BLOB_CHUNK_BYTES = 1048576;
+
+    function __fwaStreamBlobToNative(blob, suggestedName, save) {
+      var bridgeToken = typeof __fbAndroidBridgeAuthToken !== "undefined" ? __fbAndroidBridgeAuthToken : "";
+      var mime = (blob && blob.type) ? blob.type : "";
+      var total = blob.size;
+      var transferId = _fwaSpacesBlobViewer.beginBlob(
+        bridgeToken, mime, suggestedName || "", total, !!save);
+      if (!transferId) return Promise.resolve();
+      var offset = 0;
+      function pump() {
+        if (offset >= total) {
+          _fwaSpacesBlobViewer.endBlob(bridgeToken, transferId);
+          return Promise.resolve();
+        }
+        var end = Math.min(offset + __FWA_BLOB_CHUNK_BYTES, total);
+        return blob.slice(offset, end).arrayBuffer().then(function(buf) {
+          if (!_fwaSpacesBlobViewer.writeBlobChunk(
+                transferId, __fwaBytesToB64(new Uint8Array(buf)))) {
+            return;
+          }
+          offset = end;
+          return pump();
+        });
+      }
+      return pump().catch(function(e) {
+        try { _fwaSpacesBlobViewer.abortBlob(transferId); } catch (e2) {}
+      });
+    }
+
+    function __fwaResolveAndViewNatively(url, suggestedName, save) {
+      try {
+        if (!__fwaBlobViewerAvailable()) return false;
+        if (save && !suggestedName && !__fwaIsDocumentLocalUrl(url)) {
+          try {
+            suggestedName = decodeURIComponent(
+              new URL(String(url), window.location.href).pathname.split("/").pop() || "");
+          } catch (e) {}
+        }
+        fetch(url)
+          .then(function(r) {
+            if (!r.ok) throw new TypeError("HTTP " + r.status);
+            return r.blob();
+          })
+          .then(function(blob) { return __fwaStreamBlobToNative(blob, suggestedName, save); })
+          .catch(function(e) {
+            console.error("Space blob viewer could not load a link: " + (e && e.message));
+          });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    window.__fwaSpacesViewNatively = __fwaResolveAndViewNatively;
+
+    function __fwaReadBody(rawBody) {
+      return new Promise(function(resolve) {
+        try {
+          if (rawBody == null) { resolve({payload: "", isB64: false}); return; }
+          if (typeof rawBody === "string") { resolve({payload: rawBody, isB64: false}); return; }
+          if (typeof URLSearchParams !== "undefined" && rawBody instanceof URLSearchParams) {
+            resolve({payload: rawBody.toString(), isB64: false}); return;
+          }
+          if (typeof Blob !== "undefined" && rawBody instanceof Blob) {
+            rawBody.arrayBuffer().then(function(buf) {
+              resolve({payload: __fwaBytesToB64(new Uint8Array(buf)), isB64: true});
+            }, function() { resolve({payload: "", isB64: false}); });
+            return;
+          }
+          if (rawBody instanceof ArrayBuffer) {
+            resolve({payload: __fwaBytesToB64(new Uint8Array(rawBody)), isB64: true}); return;
+          }
+          if (rawBody && rawBody.buffer instanceof ArrayBuffer) {
+            resolve({payload: __fwaBytesToB64(new Uint8Array(rawBody.buffer)), isB64: true}); return;
+          }
+          resolve({payload: String(rawBody), isB64: false});
+        } catch (e) { resolve({payload: "", isB64: false}); }
+      });
+    }
+
+    function __fwaHeadersToObject(h) {
+      var obj = {};
+      try {
+        if (!h) return obj;
+        var hd = (typeof Headers !== "undefined" && h instanceof Headers) ? h : new Headers(h);
+        hd.forEach(function(v, k) { obj[k] = v; });
+      } catch (e) {}
+      return obj;
+    }
+
+    // SecureWebView injects the bridge token asynchronously once the page is 20% loaded, so a
+    // Space that writes as soon as it starts (a cached cold load) can run before it lands.
+    var __fwaBridgeToken = new Promise(function(resolve) {
+      if (typeof __fbAndroidBridgeAuthToken !== "undefined") { resolve(__fbAndroidBridgeAuthToken); return; }
+      window.addEventListener("__fbAndroidBridgeAuthTokenInjected", function() {
+        resolve(__fbAndroidBridgeAuthToken);
+      }, {once: true});
+      setTimeout(function() { resolve(""); }, 5000);
+    });
+
+    function __fwaBridgeSend(targetUrl, method, headersObj, rawBody) {
+      return Promise.all([__fwaReadBody(rawBody), __fwaBridgeToken]).then(function(ready) {
+        var bodyInfo = ready[0];
+        var bridgeToken = ready[1] || (typeof __fbAndroidBridgeAuthToken !== "undefined" ? __fbAndroidBridgeAuthToken : "");
+        return new Promise(function(resolve, reject) {
+          if (!__fwaBridgeAvailable()) { reject(new TypeError("Spaces bridge unavailable")); return; }
+          var requestId = "" + (++window.__fwaSpacesReqSeq);
+          window.__fwaSpacesActionResolvers[requestId] = {resolve: resolve, reject: reject};
+          try {
+            _fwaSpacesActionResponse.sendRequest(
+              bridgeToken, requestId, targetUrl, method,
+              JSON.stringify(headersObj || {}), bodyInfo.payload, !!bodyInfo.isB64);
+          } catch (e) {
+            delete window.__fwaSpacesActionResolvers[requestId];
+            reject(e);
+          }
+        });
+      });
+    }
+
+    var originalFetch = window.fetch;
+    if (typeof originalFetch === "function") {
+      window.fetch = function(input, init) {
+        try {
+          var isReq = typeof Request !== "undefined" && input instanceof Request;
+          var method = ((init && init.method) || (isReq && input.method) || "GET").toUpperCase();
+          var targetUrl;
+          if (isReq) {
+            var rewrittenRequestUrl = rewriteSpacesUrl(input.url);
+            if (rewrittenRequestUrl !== input.url) {
+              input = new Request(rewrittenRequestUrl, input);
+            }
+            targetUrl = input.url;
+          } else {
+            input = rewriteSpacesUrl(input);
+            targetUrl = input;
+          }
+          if (isSpacesOriginUrl(targetUrl) && method !== "GET" && method !== "HEAD" &&
+              __fwaBridgeAvailable()) {
+            var headersObj = {};
+            if (isReq) headersObj = __fwaHeadersToObject(input.headers);
+            if (init && init.headers) {
+              var overlay = __fwaHeadersToObject(init.headers);
+              for (var hk in overlay) headersObj[hk] = overlay[hk];
+            }
+            var rawBody = (init && "body" in init) ? init.body : null;
+            if (rawBody == null && isReq) {
+              return input.clone().arrayBuffer().then(function(buf) {
+                var hasBody = buf && buf.byteLength > 0;
+                return __fwaBridgeSend(targetUrl, method, headersObj, hasBody ? buf : null);
+              });
+            }
+            return __fwaBridgeSend(targetUrl, method, headersObj, rawBody);
+          }
+        } catch (e) {}
+        return originalFetch.call(this, input, init);
+      };
+    }
+
+    function __fwaApplyXhrResponse(xhr, resp, buf) {
+      try {
+        var bytes = new Uint8Array(buf);
+        var text = new TextDecoder().decode(bytes);
+        var headerStr = "";
+        try { resp.headers.forEach(function(v, k) { headerStr += k + ": " + v + "\r\n"; }); } catch (e) {}
+        Object.defineProperty(xhr, "readyState", {configurable: true, get: function() { return 4; }});
+        Object.defineProperty(xhr, "status", {configurable: true, get: function() { return resp.status; }});
+        Object.defineProperty(xhr, "statusText", {configurable: true, get: function() { return resp.statusText || ""; }});
+        Object.defineProperty(xhr, "responseText", {configurable: true, get: function() { return text; }});
+        Object.defineProperty(xhr, "responseURL", {configurable: true, get: function() { return resp.url || ""; }});
+        Object.defineProperty(xhr, "response", {configurable: true, get: function() {
+          var t = xhr.responseType;
+          if (t === "arraybuffer") return buf;
+          if (t === "json") { try { return JSON.parse(text); } catch (e) { return null; } }
+          return text;
+        }});
+        xhr.getAllResponseHeaders = function() { return headerStr; };
+        xhr.getResponseHeader = function(name) { try { return resp.headers.get(name); } catch (e) { return null; } };
+        __fwaFireXhr(xhr, false);
+      } catch (e) { __fwaApplyXhrError(xhr); }
+    }
+
+    function __fwaApplyXhrError(xhr) {
+      try {
+        Object.defineProperty(xhr, "readyState", {configurable: true, get: function() { return 4; }});
+        Object.defineProperty(xhr, "status", {configurable: true, get: function() { return 0; }});
+        __fwaFireXhr(xhr, true);
+      } catch (e) {}
+    }
+
+    function __fwaFireXhr(xhr, isError) {
+      try { if (typeof xhr.onreadystatechange === "function") xhr.onreadystatechange(); } catch (e) {}
+      try { xhr.dispatchEvent(new Event("readystatechange")); } catch (e) {}
+      if (isError) {
+        try { if (typeof xhr.onerror === "function") xhr.onerror(new Event("error")); } catch (e) {}
+        try { xhr.dispatchEvent(new Event("error")); } catch (e) {}
+      } else {
+        try { if (typeof xhr.onload === "function") xhr.onload(new Event("load")); } catch (e) {}
+        try { xhr.dispatchEvent(new Event("load")); } catch (e) {}
+      }
+      try { if (typeof xhr.onloadend === "function") xhr.onloadend(new Event("loadend")); } catch (e) {}
+      try { xhr.dispatchEvent(new Event("loadend")); } catch (e) {}
+    }
+
+    if (typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype) {
+      var originalXhrOpen = XMLHttpRequest.prototype.open;
+      var originalXhrSend = XMLHttpRequest.prototype.send;
+      var originalXhrSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+      XMLHttpRequest.prototype.open = function(method, url) {
+        var rewrittenUrl = rewriteSpacesUrl(url);
+        arguments[1] = rewrittenUrl;
+        var m = (method || "GET").toUpperCase();
+        this.__fwaSpacesMethod = m;
+        this.__fwaSpacesUrl = rewrittenUrl;
+        this.__fwaSpacesIsSpaces = isSpacesOriginUrl(rewrittenUrl);
+        this.__fwaSpacesReqHeaders = {};
+        this.__fwaSpacesBridge = this.__fwaSpacesIsSpaces && m !== "GET" && m !== "HEAD" &&
+          __fwaBridgeAvailable();
+        return originalXhrOpen.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.setRequestHeader = function(name, value) {
+        try { if (this.__fwaSpacesReqHeaders) this.__fwaSpacesReqHeaders[name] = value; } catch (e) {}
+        if (this.__fwaSpacesBridge) return;
+        return originalXhrSetHeader.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.send = function(body) {
+        var xhr = this;
+        if (xhr.__fwaSpacesBridge) {
+          __fwaBridgeSend(xhr.__fwaSpacesUrl, xhr.__fwaSpacesMethod, xhr.__fwaSpacesReqHeaders || {},
+              body != null ? body : null)
+            .then(function(resp) {
+              return resp.arrayBuffer().then(function(buf) { __fwaApplyXhrResponse(xhr, resp, buf); });
+            })
+            .catch(function() { __fwaApplyXhrError(xhr); });
+          return;
+        }
+        return originalXhrSend.apply(this, arguments);
+      };
+      // Restore original `open` reference for callers that introspected it.
+      XMLHttpRequest.prototype.open.__fwaOriginal = originalXhrOpen;
+    }
+
+    function patchFormAction(form) {
+      if (!form || typeof form.action !== "string") {
+        return;
+      }
+      form.action = rewriteSpacesUrl(form.action);
+    }
+
+    if (typeof HTMLFormElement !== "undefined" && HTMLFormElement.prototype) {
+      var originalFormSubmit = HTMLFormElement.prototype.submit;
+      HTMLFormElement.prototype.submit = function() {
+        patchFormAction(this);
+        return originalFormSubmit.apply(this, arguments);
+      };
+
+      if (typeof HTMLFormElement.prototype.requestSubmit === "function") {
+        var originalRequestSubmit = HTMLFormElement.prototype.requestSubmit;
+        HTMLFormElement.prototype.requestSubmit = function() {
+          patchFormAction(this);
+          return originalRequestSubmit.apply(this, arguments);
+        };
+      }
+    }
+
+    document.addEventListener(
+      "submit",
+      function(event) {
+        patchFormAction(event.target);
+      },
+      true
+    );
+
+    document.addEventListener(
+      "click",
+      function(event) {
+        if (!event.target || typeof event.target.closest !== "function") {
+          return;
+        }
+        var anchor = event.target.closest("a[href]");
+        if (!anchor || typeof anchor.href !== "string") {
+          try {
+            var clickedText =
+              event.target && typeof event.target.innerText === "string"
+                ? String(event.target.innerText).trim()
+                : "";
+            if (/^(https?:\/\/|www\.)\S+$/i.test(clickedText)) {
+              var bridgeToken = typeof __fbAndroidBridgeAuthToken !== 'undefined' ? __fbAndroidBridgeAuthToken : '';
+              _fwaSpacesTouchBridge.onPlainTextUrlClick(bridgeToken, clickedText);
+            }
+          } catch (e) {}
+          return;
+        }
+        var href = anchor.href;
+        var opensNewWindow = anchor.target === "_blank" ||
+          (typeof anchor.hasAttribute === "function" && anchor.hasAttribute("download"));
+        if (__fwaBlobViewerAvailable() &&
+            (__fwaIsDocumentLocalUrl(href) ||
+              (opensNewWindow && __fwaShouldViewNatively(href)))) {
+          event.preventDefault();
+          event.stopPropagation();
+          var dl = (typeof anchor.getAttribute === "function") ?
+            anchor.getAttribute("download") : null;
+          __fwaResolveAndViewNatively(href, dl || "", dl !== null);
+          return;
+        }
+        anchor.href = rewriteSpacesUrl(anchor.href);
+      },
+      true
+    );
+
+    function __fwaViewDetachedAnchorNatively(anchor) {
+      var href = anchor.href;
+      if (anchor.isConnected || typeof href !== "string" || !__fwaBlobViewerAvailable()) {
+        return false;
+      }
+      var dl = anchor.getAttribute("download");
+      if (!__fwaIsDocumentLocalUrl(href) &&
+          !((dl !== null || anchor.target === "_blank") && __fwaShouldViewNatively(href))) {
+        return false;
+      }
+      return __fwaResolveAndViewNatively(href, dl || "", dl !== null);
+    }
+
+    if (typeof HTMLAnchorElement !== "undefined" && HTMLAnchorElement.prototype) {
+      if (typeof HTMLAnchorElement.prototype.click === "function") {
+        var originalAnchorClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function() {
+          try {
+            if (__fwaViewDetachedAnchorNatively(this)) return;
+          } catch (e) {
+            console.error("Space link click interception failed: " + (e && e.message));
+          }
+          return originalAnchorClick.apply(this, arguments);
+        };
+      }
+      if (typeof HTMLAnchorElement.prototype.dispatchEvent === "function") {
+        var originalAnchorDispatch = HTMLAnchorElement.prototype.dispatchEvent;
+        HTMLAnchorElement.prototype.dispatchEvent = function(event) {
+          try {
+            if (event && event.type === "click" && __fwaViewDetachedAnchorNatively(this)) {
+              return false;
+            }
+          } catch (e) {
+            console.error("Space link click interception failed: " + (e && e.message));
+          }
+          return originalAnchorDispatch.apply(this, arguments);
+        };
+      }
+    }
+
+    if (typeof window.open === "function") {
+      var originalWindowOpen = window.open;
+      window.open = function(url) {
+        try {
+          if (typeof url === "string" && __fwaBlobViewerAvailable() &&
+              __fwaShouldViewNatively(url)) {
+            __fwaResolveAndViewNatively(url, "", false);
+            return { closed: false, close: function(){}, focus: function(){},
+              blur: function(){}, postMessage: function(){} };
+          }
+        } catch (e) {}
+        arguments[0] = rewriteSpacesUrl(url);
+        return originalWindowOpen.apply(window, arguments);
+      };
+    }
+
+    if (navigator && typeof navigator.sendBeacon === "function") {
+      var originalSendBeacon = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function(url, data) {
+        return originalSendBeacon(rewriteSpacesUrl(url), data);
+      };
+    }
+
+    return true;
+  } catch (e) {
+    return false;
+  }
+})();</script><style>body{padding-bottom:max(env(safe-area-inset-bottom,0px),0px)!important}</style></head>
+<body class="">
+<header class="site">
+<nav aria-label="ページ内メニュー" class="nav">
+<a href="#about">自己紹介</a>
+<a href="#works">制作実績</a>
+<a href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">ポートフォリオ <span aria-hidden="true" style="font-size:.85em;opacity:.85">↗</span></a>
+<a href="#price">料金</a>
+<a href="#delivery">納期の目安</a>
+<a href="#terms">ご依頼について</a>
+<a href="#faq">よくある質問</a>
+<a class="cta" href="#contact">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<!-- HERO / ABOUT -->
+<div class="hero wrap" id="about">
+<span aria-hidden="true" class="geo geo-ring"></span>
+<span aria-hidden="true" class="geo geo-square"></span>
+<span aria-hidden="true" class="geo geo-tri"></span>
+<span aria-hidden="true" class="geo geo-plus"></span>
+<span aria-hidden="true" class="geo geo-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<span aria-hidden="true" class="geo geo-bar"></span>
+<p class="kicker">About</p>
+<div class="hero-grid">
+<div>
+<h1 class="hello-title"><span class="hl" data-text="HELLO!">HELLO!</span></h1>
+<div class="hero-about-text">
+<p>動画編集者の<strong>いろは</strong>です。</p>
+<p>主役の雰囲気・世界観を大切にした編集が得意です。『飽きない編集』を心がけ、画面に動きをつけて最後まで見られる動画に仕上げます。</p>
+</div>
+<div class="feature-panel glass">
+<ul>
+<li><span aria-hidden="true" class="fm"></span><div><b>雰囲気・世界観を重視</b><span>主役の魅力を引き出す編集をします。</span></div></li>
+<li><span aria-hidden="true" class="fm"></span><div><b>『飽きない編集』</b><span>とにかく画面に動きがあるように心がけています。</span></div></li>
+<li><span aria-hidden="true" class="fm"></span><div><b>テスト案件OK（初回1回のみ無料）</b><span>ご指定の動画でテスト編集できます。初回1回のみ無料です。</span></div></li>
+</ul>
+</div>
+</div>
+<figure class="hero-figure">
+<div class="fig-frame"><img alt="動画編集者のイラスト（ドット絵の白いおばけ。紺色の大きな魔女帽子をかぶり、水色のリボンと丸い宝石が付いている。帽子の先には小さなおばけのチャームがぶら下がっている。頬に淡いピンクが入っている。背景は透明）" class="tachie-img" src="assets/ghost-idle.png"></div>
+<div class="status-badge" role="status">
+<span class="sb-top"><i aria-hidden="true"></i>STATUS<span class="sb-online">OPEN</span></span>
+<b class="sb-main">現在受付中</b>
+<span class="sb-sub">新規のご依頼・ご相談を受け付けています</span>
+</div>
+</figure>
+</div>
+<div class="hero-bottom">
+<ul class="hero-points">
+<li>営業日：<b>月・火・木・金・土</b>（水曜・日曜・祝日はお休み）</li>
+</ul>
+<div class="hero-ctas">
+<a class="portfolio-btn" href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">ポートフォリオを見る（foriio） <span aria-hidden="true" class="ext">↗</span></a>
+<a class="btn-ghost" href="#contact">お問い合わせはこちら</a>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="pixel-strip"></div>
+<!-- WORKS STRIP -->
+<section class="section" id="works" style="padding-top:30px">
+<div class="wrap reveal" style="animation-delay: 0ms;">
+<p class="kicker">Works</p>
+<h2 style="font-size:clamp(1.3rem,3vw,1.6rem)">作品</h2>
+<p class="sub" style="margin-bottom:16px">編集の雰囲気は、こちらからもご確認いただけます。</p>
+<div class="works-strip">
+<a class="work-card glass" href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">
+<span class="thumb"><svg aria-hidden="true" viewBox="0 0 320 180"><defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6fe0"></stop><stop offset="1" stop-color="#38b6f6"></stop></linearGradient></defs><rect width="320" height="180" fill="url(#wg1)"></rect><circle cx="262" cy="34" r="30" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"></circle><rect x="238" y="118" width="34" height="34" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" transform="rotate(18 255 135)"></rect><rect x="118" y="22" width="84" height="136" rx="12" fill="rgba(255,255,255,.92)"></rect><path d="M148 74 L178 90 L148 106 Z" fill="#1d6fe0"></path><rect x="134" y="122" width="52" height="6" rx="3" fill="rgba(29,111,224,.35)"></rect><rect x="142" y="134" width="36" height="6" rx="3" fill="rgba(29,111,224,.22)"></rect></svg></span>
+<span class="w-meta"><b>ショート動画</b><span>縦型・短尺の編集例</span><span class="w-go">foriioで見る ↗</span></span>
+</a>
+<a class="work-card glass" href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">
+<span class="thumb"><svg aria-hidden="true" viewBox="0 0 320 180"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b4fae"></stop><stop offset="1" stop-color="#1d6fe0"></stop></linearGradient></defs><rect width="320" height="180" fill="url(#wg2)"></rect><circle cx="40" cy="146" r="24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="5 5"></circle><path d="M286 22 l10 18 h-20 Z" fill="rgba(255,255,255,.35)"></path><rect x="52" y="38" width="216" height="104" rx="10" fill="rgba(255,255,255,.92)"></rect><path d="M146 68 L182 90 L146 112 Z" fill="#0b4fae"></path><rect x="52" y="152" width="216" height="5" rx="2.5" fill="rgba(255,255,255,.3)"></rect><rect x="52" y="152" width="86" height="5" rx="2.5" fill="#6fd3ff"></rect></svg></span>
+<span class="w-meta"><b>長尺動画</b><span>カット＋テロップ＋SE・BGMのフル編集例</span><span class="w-go">foriioで見る ↗</span></span>
+</a>
+<a class="work-card glass" href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">
+<span class="thumb"><svg aria-hidden="true" viewBox="0 0 320 180"><defs><linearGradient id="wg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38b6f6"></stop><stop offset="1" stop-color="#7cc9f8"></stop></linearGradient></defs><rect width="320" height="180" fill="url(#wg3)"></rect><rect x="24" y="24" width="30" height="30" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" transform="rotate(18 39 39)"></rect><circle cx="282" cy="140" r="18" fill="rgba(255,255,255,.3)"></circle><rect x="66" y="34" width="188" height="112" rx="10" fill="rgba(255,255,255,.92)"></rect><circle cx="118" cy="72" r="11" fill="none" stroke="#1d6fe0" stroke-width="3"></circle><circle cx="118" cy="108" r="11" fill="none" stroke="#1d6fe0" stroke-width="3"></circle><path d="M126 80 L196 104 M126 100 L196 76" stroke="#1d6fe0" stroke-width="3" stroke-linecap="round"></path><path d="M222 76 L246 90 L222 104 Z" fill="#0b4fae"></path></svg></span>
+<span class="w-meta"><b>配信切り抜き</b><span>アーカイブから見どころを編集した例</span><span class="w-go">foriioで見る ↗</span></span>
+</a>
+<a class="work-card glass all" href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">
+<b>すべての作品を見る</b><span>制作実績はforiioにまとめています</span><span class="w-go">foriioを開く ↗</span>
+</a>
+</div>
+<p class="works-note">※タイルは形式ごとのご案内です。実際の作品はリンク先のforiioでご覧いただけます。</p>
+</div>
+</section>
+<!-- PRICE: VIDEO + CLIP (common) -->
+<section class="section" id="price" style="padding-top:6px">
+<div class="wrap reveal" style="animation-delay: 70ms;">
+<div class="glass" style="padding:0;overflow:hidden">
+<div class="rate-head fmt-long"><h2>料金表｜通常動画・切り抜き</h2><span>共通料金／ショート動画・長尺動画・配信切り抜き／お見積もり・ご相談は無料／表示価格は税別</span></div>
+<div class="rate-body" style="box-shadow:none">
+<h3 class="block">基本料金（共通）</h3>
+<div aria-label="編集内容の違い" class="tier-grid">
+<div class="tier-card"><b>カットのみ</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark off">―</span></li><li><span>SE・BGM</span><span class="mark off">―</span></li></ul></div>
+<div class="tier-card"><b>カット＋テロップ</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark">✓ 含む</span></li><li><span>SE・BGM</span><span class="mark off">―</span></li></ul></div>
+<div class="tier-card is-standard"><span class="tier-badge">月額の基準</span><b>フル編集</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark">✓ 含む</span></li><li><span>SE・BGM</span><span class="mark">✓ 含む</span></li></ul></div>
+</div>
+<div class="price-wrap"><table class="price basic-table"><thead><tr><th>完成尺</th><th class="num">カットのみ</th><th class="num">カット＋テロップ</th><th class="num">フル編集（＋SE・BGM）</th></tr></thead>
+<tbody>
+<tr><td>〜90秒（ショート）</td><td class="num" data-label="カットのみ">1,000円〜</td><td class="num" data-label="カット＋テロップ">2,000円〜</td><td class="num" data-label="フル編集">3,000円〜</td></tr>
+<tr><td>〜3分（ショート）</td><td class="num" data-label="カットのみ">1,500円〜</td><td class="num" data-label="カット＋テロップ">3,000円〜</td><td class="num" data-label="フル編集">4,000円〜</td></tr>
+<tr><td>〜10分（長尺）</td><td class="num" data-label="カットのみ">3,000円〜</td><td class="num" data-label="カット＋テロップ">5,000円〜</td><td class="num" data-label="フル編集">7,000円〜</td></tr>
+<tr><td>10分超（追加1分ごと）</td><td class="num" data-label="カットのみ">＋500円</td><td class="num" data-label="カット＋テロップ">＋1,000円</td><td class="num" data-label="フル編集">＋1,500円</td></tr>
+</tbody></table></div>
+<p class="note">※表の時間は完成尺（編集後の長さ）です。10分超は「〜10分」の料金に、超過分（1分ごと）を加算します。縦型・横型どちらも対応。通常動画も切り抜きも、この表の料金で同じです。</p>
+<p class="note">※切り抜きの基本料金は、切り抜き箇所をご指定いただいた場合の料金です。配信アーカイブは、該当箇所のタイムスタンプ指定がスムーズです。</p>
+<p class="note">※<b>切り抜き箇所の指定がない場合は、選定作業として追加料金がかかります</b>（オプション「切り抜き箇所の選定」／1本 1,000円〜）。元動画の長さで金額が変わる場合があり、着手前にお見積もりでご提示します。</p>
+<p class="note">納期の目安は<a href="#delivery">「納期の目安」</a>をご確認ください。</p>
+<h3 class="block">月額プラン（共通）</h3>
+<p class="note" style="margin-top:0">毎月まとめて頼むとお得なプランです。全プラン フル編集／通常動画・切り抜き共通。</p>
+<div class="price-wrap"><table class="price monthly-table"><thead><tr><th>プラン</th><th class="num">月額料金</th><th class="num">1本あたり</th></tr></thead>
+<tbody>
+<tr><td class="cell plan-cell" data-label="プラン"><span class="plan-badge">A</span>〜90秒（月10本まで）</td><td class="num" data-label="月額料金">27,000円</td><td class="num" data-label="1本あたり">2,700円<span class="save">10％引</span></td></tr>
+<tr><td class="cell plan-cell" data-label="プラン"><span class="plan-badge">B</span>〜3分（月10本まで）</td><td class="num" data-label="月額料金">36,000円</td><td class="num" data-label="1本あたり">3,600円<span class="save">10％引</span></td></tr>
+<tr><td class="cell plan-cell" data-label="プラン"><span class="plan-badge">C</span>〜10分（月4本まで）</td><td class="num" data-label="月額料金">25,200円</td><td class="num" data-label="1本あたり">6,300円<span class="save">10％引</span></td></tr>
+<tr><td class="cell plan-cell" data-label="プラン"><span class="plan-badge">D</span>〜10分（月8本まで）</td><td class="num" data-label="月額料金">47,600円</td><td class="num" data-label="1本あたり">5,950円<span class="save">15％引</span></td></tr>
+</tbody></table></div>
+<p class="note">※上限を超えた分は単品料金で追加可。表にない本数はお見積もり。</p>
+<h3 class="block">オプション一覧</h3>
+<p class="note" style="margin-top:0">以下のオプションは通常動画・切り抜きのどちらにもご利用いただけます。</p>
+<div class="price-wrap"><table class="price option-table"><thead><tr><th>項目</th><th class="num">料金</th></tr></thead>
+<tbody>
+<tr><td>テロップデザイン新規作成</td><td class="num">5,000円〜（使い回し可）</td></tr>
+<tr><td>修正（3回目以降）</td><td class="num">1回 1,000円〜</td></tr>
+<tr><td>特急対応（48時間以内の初稿）</td><td class="num">基本料金＋50％</td></tr>
+<tr><td>タイトル・概要文の作成</td><td class="num">1,000円／本〜</td></tr>
+<tr><td>追加素材のリサーチ</td><td class="num">1,000円／本〜</td></tr>
+<tr><td>実績公開割引</td><td class="num">基本料金の5％OFF</td></tr>
+<tr><td>切り抜き箇所の選定</td><td class="num">1,000円／本〜</td></tr>
+</tbody></table></div>
+<p class="note">※金額は目安です。内容により変わる場合は、着手前にお見積もりでご案内します。</p>
+<a class="backlink up" href="#price">料金表の先頭へ戻る</a>
+</div>
+</div>
+</div>
+</section>
+<!-- DELIVERY -->
+<section class="section" id="delivery">
+<div class="wrap reveal" style="animation-delay: 140ms;">
+<p class="kicker">Schedule</p>
+<h2>納期の目安</h2>
+<p class="sub" style="margin-bottom:18px">素材が揃ってから、初稿までの目安です。</p>
+<div class="delivery-grid">
+<div class="delivery-card glass reveal" style="animation-delay: 210ms;"><span class="d-len">〜3分</span><span class="d-days"><b>3</b><span>営業日〜</span></span><span class="d-label">ショートなど</span></div>
+<div class="delivery-card glass reveal" style="animation-delay: 0ms;"><span class="d-len">〜10分</span><span class="d-days"><b>5</b><span>営業日〜</span></span><span class="d-label">短めの長尺</span></div>
+<div class="delivery-card glass reveal" style="animation-delay: 70ms;"><span class="d-len">〜30分</span><span class="d-days"><b>10</b><span>営業日〜</span></span><span class="d-label">長尺</span></div>
+<div class="delivery-card glass reveal" style="animation-delay: 140ms;"><span class="d-len">〜60分</span><span class="d-days"><b>14</b><span>営業日〜</span></span><span class="d-label">長尺・大ボリューム</span></div>
+</div>
+<p class="delivery-note">通常動画・切り抜き共通 ／ 営業日は月・火・木・金・土（水曜・日曜・祝日はお休み）<br>※正式な日程はお見積もり時にご案内します</p>
+<h3 class="block">ご依頼の流れ</h3>
+<ol class="flow">
+<li class="flow-start glass reveal" style="animation-delay: 210ms;"><span class="n">1</span><b>お問い合わせ</b><p>動画の内容・本数・ご希望納期をお知らせください。</p></li>
+<li class="glass reveal" style="animation-delay: 0ms;"><span class="n">2</span><b>内容確認・お見積もり</b><p>作業内容と料金、スケジュールをご案内します。</p></li>
+<li class="glass reveal" style="animation-delay: 70ms;"><span class="n">3</span><b>ご依頼確定・素材共有</b><p>お見積もりにご了承後、素材や編集のご希望をお送りください。</p></li>
+<li class="glass reveal" style="animation-delay: 140ms;"><span class="n">4</span><b>初稿確認・修正</b><p>初稿をご確認いただき、必要に応じて修正します（2回まで無料）。</p></li>
+<li class="glass reveal" style="animation-delay: 210ms;"><span class="n">5</span><b>納品</b><p>修正完了後、完成した動画データをお渡しします。</p></li>
+</ol>
+<p class="note">※混み具合や内容により前後する場合があります。</p>
+</div>
+</section>
+<!-- COMMON TERMS -->
+<section class="section" id="terms">
+<div class="wrap reveal" style="animation-delay: 0ms;">
+<p class="kicker">Guide</p>
+<h2>ご依頼について</h2>
+<div class="guide-grid">
+<div class="guide-box glass reveal" style="animation-delay: 70ms;"><h3>基本ルール</h3><ul>
+<li>修正は2回まで無料（内容をまとめて1回としてカウント）</li>
+<li>納品：MP4／Google Drive</li>
+<li>お支払い：銀行振込・納品後7日以内</li>
+<li>素材データは納品後3か月保管</li>
+</ul></div>
+<div class="guide-box glass reveal" style="animation-delay: 140ms;"><h3>追加料金・実績公開</h3><ul>
+<li>追加料金がある場合は、作業前にお見積もりします</li>
+<li>実績掲載は事前許可をいただいた場合のみ</li>
+<li>掲載を許可いただける場合、基本料金から5％割引</li>
+<li>フル編集には通常のBGM・SE選定と挿入を含みます</li>
+</ul></div>
+</div>
+<p class="note">※編集者側のミスによる修正は回数に含みません。大幅な内容変更や特別な素材探しは追加料金となる場合があります。</p>
+<div class="guide-box glass reveal" style="margin-top: 18px; animation-delay: 210ms;"><h3>ご用意いただく素材</h3>
+<p class="note" style="margin:0 0 12px">ご依頼確定後、以下の素材をお送りください。揃っていないものがあっても大丈夫です。お問い合わせの際にご相談ください。</p>
+<ul class="mat-list">
+<li>元動画（MP4形式がおすすめです）／配信の場合はアーカイブのURL</li>
+<li>切り抜きは、使いたい場面のタイムスタンプ（選定のお任せも可）</li>
+<li>ロゴ・イラスト・立ち絵などの画像素材</li>
+<li>テロップの文案・台本（あれば）</li>
+<li>使いたいBGM・SE・フォント（指定がある場合）</li>
+<li>参考にしたい動画のリンク（イメージの共有用）</li>
+<li>NG表現・表記のルール（あれば）</li>
+</ul>
+<p class="note">素材はGoogle Driveでの共有がおすすめです。素材集めからお任せいただく場合は、追加料金（オプション「追加素材のリサーチ」）がかかります。</p>
+</div>
+<div class="guide-box glass reveal" style="margin-top: 18px; animation-delay: 0ms;"><h3>キャンセル・変更について</h3><ul>
+<li>編集に着手する前であれば、キャンセル料はかかりません</li>
+<li>着手後のキャンセルは、進捗分の料金をお支払いいただきます</li>
+<li>初稿提出後のキャンセルは、基本料金の全額をお支払いいただきます</li>
+<li>納期や内容の変更は、早めにご相談いただければ可能な範囲で対応します</li>
+</ul></div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="section" id="faq">
+<div class="wrap reveal" style="animation-delay: 70ms;">
+<p class="kicker">FAQ</p>
+<h2>よくあるご質問</h2>
+<p class="sub">初めてご依頼いただく方からよくいただくご質問をまとめました。</p>
+<div class="faq-list">
+<details class="faq-item glass"><summary>初めての依頼でも大丈夫？</summary><p>大丈夫です。フォームは分かる範囲の入力でOK。相談・見積もりは無料です。</p></details>
+<details class="faq-item glass"><summary>素材が揃っていなくても相談できる？</summary><p>できます。必要な素材は「<a href="#terms">ご依頼について</a>」にまとめています。</p></details>
+<details class="faq-item glass"><summary>返信はどのくらい？</summary><p>2営業日以内に返信します。</p></details>
+<details class="faq-item glass"><summary>修正は何回まで？</summary><p>2回まで無料です。3回目以降は1回1,000円〜（こちらのミスによる修正は回数に含みません）。</p></details>
+<details class="faq-item glass"><summary>支払い方法は？</summary><p>銀行振込で、納品後7日以内にお願いしています。</p></details>
+<details class="faq-item glass"><summary>テスト編集は無料？</summary><p>初回1回のみ無料です。仕上がりを確認してから、本依頼をご検討ください。</p></details>
+<details class="faq-item glass"><summary>キャンセルはできる？</summary><p>着手前は無料です。着手後は進捗分、初稿提出後は全額をお支払いいただきます。</p></details>
+<details class="faq-item glass"><summary>実績公開で割引になる？</summary><p>はい。公開を許可いただければ、基本料金から5％割引します。</p></details>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="section" id="contact">
+<div class="wrap reveal" style="animation-delay: 140ms;">
+<p class="kicker">Contact</p>
+<h2>お問い合わせ</h2>
+<p class="sub">ご相談・お見積もりは無料です。分かる範囲で入力して、送信用の文章を作成してください。</p>
+<div class="contact-dest glass">
+<h3>送り先はこちら</h3>
+<p>メール：<a class="mail" href="mailto:iirohaa.4649@gmail.com">iirohaa.4649@gmail.com</a></p>
+<p class="sub-note">ご依頼受付中です。返信は2営業日以内が目安です。</p>
+<p class="sub-note">下のフォームで文章を作成すると、そのままメールで送れます。Discordで送りたい方は、作成した文章をそのままDMに貼り付けてもOKです。</p>
+<div class="discord-box">
+<h4 class="discord-head"><span aria-hidden="true" class="d-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-3.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.18 1.09 2.16 2.42c0 1.34-.94 2.42-2.16 2.42Z"></path></svg></span>Discordで連絡する</h4>
+<p>フレンド追加でご連絡いただけます。Discordのユーザー名だけでは直接開けるリンクが作れないため、下のIDをコピーして追加してください。承認後、そのままDMでご相談いただけます。</p>
+<div class="discord-id-row">
+<code class="discord-id" id="discord-id">iirohaa_74022</code>
+<button class="discord-copy" id="discord-copy" type="button">IDをコピーする</button>
+<span aria-live="polite" class="discord-copied" id="discord-copied"></span>
+</div>
+<ol class="discord-steps">
+<li>上のボタンでID「iirohaa_74022」をコピーする</li>
+<li>Discordを開いて「フレンド」→「フレンドを追加」を選ぶ</li>
+<li>IDを貼り付けて送信 → 承認されたらDMでご相談内容を送ってください</li>
+</ol>
+<div class="discord-actions">
+<a class="discord-open" href="https://discord.com/app" rel="noopener noreferrer" target="_blank">Discordを開く <span aria-hidden="true">↗</span></a>
+<span class="discord-note">アプリが入っている場合はアプリが開きます。ブラウザ版からでもフレンド追加できます。</span>
+</div>
+</div>
+</div>
+<form class="contact-form glass reveal" id="inquiry-form" novalidate="" style="animation-delay: 210ms;">
+<div class="form-grid">
+<div class="field"><label for="f-name">お名前・活動名<span class="req">必須</span></label><input autocomplete="name" id="f-name" name="name" placeholder="例：○○（ゲーム実況）" type="text"></div>
+<div class="field"><label for="f-contact">返信先<span class="req">必須</span></label><input id="f-contact" name="contact" placeholder="メールアドレス、またはチャットのアカウント名" type="text"><p class="hint">返信を受け取りたい連絡先をご記入ください。</p></div>
+<div class="field"><label for="f-twitter">X（旧Twitter）のリンク<span class="opt">活動者様向け・任意</span></label><input id="f-twitter" name="twitter" placeholder="https://x.com/あなたのID" type="url"></div>
+<div class="field"><label for="f-youtube">YouTubeチャンネルのリンク<span class="opt">活動者様向け・任意</span></label><input id="f-youtube" name="youtube" placeholder="https://www.youtube.com/@あなたのチャンネル" type="url"></div>
+<div class="field full"><label>ご依頼の対象<span class="req">必須</span></label>
+<div aria-label="ご依頼の対象" class="radio-row" role="radiogroup">
+<label class="chip"><input checked="" name="audience" type="radio" value="ゲーム実況者">ゲーム実況者</label>
+<label class="chip"><input name="audience" type="radio" value="VTuber">VTuber</label>
+<label class="chip"><input name="audience" type="radio" value="その他・未定">その他・未定</label>
+</div></div>
+<div class="field"><label for="f-plan">ご希望のプラン<span class="opt">任意</span></label>
+<select id="f-plan" name="plan"><option value="">まだ決まっていない・相談したい</option><option value="カットのみ">カットのみ</option><option value="カット＋テロップ">カット＋テロップ</option><option value="フル編集（カット＋テロップ＋SE・BGM）">フル編集（カット＋テロップ＋SE・BGM）</option></select></div>
+<div class="field"><label for="f-length">動画の尺の目安<span class="opt">任意</span></label>
+<select id="f-length" name="length"><option value="">未定・分からない</option><option value="〜90秒（ショート）">〜90秒（ショート）</option><option value="〜3分">〜3分</option><option value="〜10分">〜10分</option><option value="10分超・複数本">10分超・複数本</option></select></div>
+<div class="field"><label for="f-count">本数の目安<span class="opt">任意</span></label>
+<select id="f-count" name="count"><option value="">未定</option><option value="1本">1本</option><option value="2〜3本">2〜3本</option><option value="月4本以上の継続">月4本以上の継続</option><option value="月8本以上の継続">月8本以上の継続</option></select></div>
+<div class="field"><label for="f-deadline">希望納期<span class="opt">任意</span></label><input id="f-deadline" name="deadline" type="date"><p class="hint">決まっていない場合は空欄で大丈夫です。納期は素材が揃った時点から数えます。</p></div>
+<div class="field full"><label>素材の状況<span class="opt">任意</span></label>
+<div aria-label="素材の状況" class="radio-row" role="radiogroup">
+<label class="chip"><input name="material" type="radio" value="すでに揃っている">すでに揃っている</label>
+<label class="chip"><input name="material" type="radio" value="撮影・収録はこれから">撮影・収録はこれから</label>
+<label class="chip"><input name="material" type="radio" value="配信アーカイブから切り抜きたい">配信アーカイブから切り抜きたい</label>
+<label class="chip"><input checked="" name="material" type="radio" value="未定・相談したい">未定・相談したい</label>
+</div></div>
+<div class="field full"><label for="f-message">ご相談内容<span class="req">必須</span></label><textarea id="f-message" name="message" placeholder="例：ゲーム実況の切り抜きを月4本ほどお願いしたいです。配信アーカイブから見どころを選ぶところから相談できますか？"></textarea><p class="hint">分かる範囲でご記入ください。</p></div>
+</div>
+<div class="form-actions"><button class="btn-main" type="submit">▶ 入力内容をまとめてメールで送る</button><span class="copy-done" id="form-error" role="alert"></span></div>
+<div class="form-result" id="form-result">
+<h3>送信用の文章ができました</h3>
+<p>メールアプリが開きました。本文を確認して、そのまま送信してください。開かなかった場合は下の「メールで送る」から。コピーしてDiscordなどに貼り付けてもOKです。</p>
+<textarea aria-label="送信用の文章" id="form-output" readonly=""></textarea>
+<div class="form-actions"><a class="btn-main" href="#" id="mail-btn">メールで送る</a><button class="btn-main" id="copy-btn" type="button">文章をコピーする</button><span aria-live="polite" class="copy-done" id="copy-done"></span></div>
+</div>
+</form>
+<p style="text-align:center;margin-top:20px"><a class="backlink" href="#price">料金表を見直す ↑</a></p>
+</div>
+</section>
+</main>
+<!-- MODE SWITCH: 公開用 / 編集者用 -->
+
+<div aria-hidden="true" class="pixel-strip before-footer"></div>
+<footer class="site"><div class="wrap"><p>表示価格は税別・目安です。正式な料金はお見積もりでご案内します。</p></div></footer>
+<script>
+(function(){
+var form=document.getElementById("inquiry-form");
+if(!form)return;
+var result=document.getElementById("form-result");
+var output=document.getElementById("form-output");
+var errorEl=document.getElementById("form-error");
+var copyBtn=document.getElementById("copy-btn");
+var mailBtn=document.getElementById("mail-btn");
+var copyDone=document.getElementById("copy-done");
+function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){var el=form.querySelector('input[name="'+name+'"]:checked');return el?el.value:"";}
+function formatDate(v){if(!v)return "";var p=v.split("-");if(p.length!==3)return v;return p[0]+"年"+Number(p[1])+"月"+Number(p[2])+"日";}
+form.addEventListener("submit",function(e){
+e.preventDefault();
+var name=val("f-name"),contact=val("f-contact"),message=val("f-message");
+if(!name||!contact||!message){errorEl.textContent="必須の項目（お名前・返信先・ご相談内容）をご入力ください。";result.classList.remove("show");return;}
+errorEl.textContent="";
+var lines=[];
+lines.push("");
+lines.push("お名前・活動名："+name);
+lines.push("返信先："+contact);
+if(val("f-twitter"))lines.push("X（旧Twitter）："+val("f-twitter"));
+if(val("f-youtube"))lines.push("YouTube："+val("f-youtube"));
+lines.push("ご依頼の対象："+radioVal("audience"));
+if(val("f-plan"))lines.push("ご希望のプラン："+val("f-plan"));
+if(val("f-length"))lines.push("動画の尺の目安："+val("f-length"));
+if(val("f-count"))lines.push("本数の目安："+val("f-count"));
+if(val("f-deadline"))lines.push("希望納期："+formatDate(val("f-deadline")));
+lines.push("素材の状況："+radioVal("material"));
+lines.push("");
+lines.push("ご相談内容：");
+lines.push(message);
+output.value=lines.join("\n");
+if(mailBtn){mailBtn.href="mailto:iirohaa.4649@gmail.com?subject="+encodeURIComponent("【動画編集のご相談】"+name)+"&body="+encodeURIComponent(output.value);}
+copyDone.textContent="";
+result.classList.add("show");
+result.scrollIntoView({behavior:"smooth",block:"nearest"});
+if(mailBtn){mailBtn.click();}
+});
+copyBtn.addEventListener("click",function(){
+output.select();
+function done(){copyDone.textContent="コピーしました。チャットやメールに貼り付けてお送りください。";}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(done,function(){document.execCommand("copy");done();});}
+else{document.execCommand("copy");done();}
+});
+})();
+</script>
+<script>
+(function(){
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var targets=document.querySelectorAll(".section .wrap, .aud-card, .delivery-card, .guide-box, .flow li, .portfolio-card, .contact-form");
+if(!("IntersectionObserver" in window)||!targets.length)return;
+document.documentElement.classList.add("anim-ready");
+var io=new IntersectionObserver(function(entries){
+entries.forEach(function(en){if(en.isIntersecting){var t=en.target;t.classList.add("inview");io.unobserve(t);}});
+},{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+targets.forEach(function(el,i){el.classList.add("reveal");el.style.animationDelay=((i%4)*70)+"ms";io.observe(el);});
+})();
+</script>
+
+<script>
+(function(){
+var btn=document.getElementById("discord-copy");
+var idEl=document.getElementById("discord-id");
+var done=document.getElementById("discord-copied");
+if(!btn||!idEl)return;
+btn.addEventListener("click",function(){
+var text=idEl.textContent.trim();
+function ok(){if(done)done.textContent="コピーしました！Discordの「フレンドを追加」に貼り付けてください。";}
+function fallback(){
+var ta=document.createElement("textarea");
+ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");}catch(e){}
+ta.remove();ok();
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(ok,fallback);
+}else{fallback();}
+});
+})();
+</script>
+
+
+
+</body></html>
