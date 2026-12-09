@@ -1533,6 +1533,86 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
   table.price.monthly-table td.plan-cell::before{content:none !important}
   table.price.monthly-table td.plan-cell{justify-content:flex-start !important}
 }
+/* ===== MOBILE READ PASS: スマホで読みやすく — 補足はタップで開く形にし、小さい文字はさらに小さく ===== */
+/* 小さい文字（注記・補足・ヒント）を一段小さくして、本文との差をはっきりさせる */
+.note{font-size:.8rem;line-height:1.7}
+.note-list{font-size:.87rem}
+.works-note{font-size:.76rem}
+.delivery-note{font-size:.8rem}
+.contact-dest .sub-note{font-size:.8rem}
+.field .hint{font-size:.78rem}
+.discord-note{font-size:.75rem}
+.per{font-size:.74rem}
+.hero-figure figcaption{font-size:.75rem}
+.editor-note{font-size:.74rem}
+/* タップで開く補足ボックス（料金の注意点など）。広い画面ではスクリプトで最初から開く */
+.fold{margin:12px 0 4px;border:1px solid var(--glass-line);border-radius:8px;background:var(--glass-strong)}
+.fold>summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;
+  padding:11px 16px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.9rem;color:var(--ink);
+}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"";width:7px;height:7px;background:var(--blue);transform:rotate(45deg);flex:none}
+.fold>summary::after{content:"＋";margin-left:auto;color:var(--blue);font-weight:700;flex:none}
+.fold[open ]>summary::after{content:"−"}
+.fold-body{padding:2px 16px 14px}
+.fold-body .note{margin-top:8px}
+.fold-body .note:first-child{margin-top:0}
+/* ご依頼ガイドのボックスもタップで開く形に（見出しがそのまま開閉ボタンになる） */
+.guide-box>summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;margin:0;
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em;color:var(--ink);
+}
+.guide-box>summary::-webkit-details-marker{display:none}
+.guide-box>summary::after{content:"＋";margin-left:auto;color:var(--blue);font-weight:700;font-size:1rem;flex:none}
+.guide-box[open ]>summary{margin-bottom:12px}
+.guide-box[open ]>summary::after{content:"−"}
+/* Discordの手順もタップで開く */
+.fold-inline{margin:0 0 12px}
+.fold-inline>summary{
+  cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;
+  font-size:.88rem;font-weight:700;color:#5865F2;font-family:"Zen Kaku Gothic New",sans-serif;
+}
+.fold-inline>summary::-webkit-details-marker{display:none}
+.fold-inline>summary::after{content:"＋";font-weight:700}
+.fold-inline[open ]>summary::after{content:"−"}
+.fold-inline .discord-steps{margin-top:10px;margin-bottom:2px}
+@media(max-width:640px){
+  .section .sub{font-size:.93rem}
+  .guide-box{padding:16px 18px}
+  .fold>summary{padding:11px 14px}
+  .fold-body{padding:2px 14px 12px}
+}
+/* ===== PRICE FOLD PASS 2: スマホでは月額・オプションだけタップで開く。基本料金とその補足は常時表示 ===== */
+/* 見出し自体が開閉ボタン。広い画面ではスクリプトで最初から開き、通常の見出しとして見せる */
+.price-fold{margin:30px 0 0}
+.price-fold>summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:1.18rem;
+  letter-spacing:.02em;color:var(--navy);margin:0 0 12px;line-height:1.4;
+}
+.price-fold>summary::-webkit-details-marker{display:none}
+.price-fold>summary::after{content:"＋";margin-left:auto;color:var(--blue);font-weight:700;font-size:1rem;flex:none}
+.price-fold[open ]>summary::after{content:"−"}
+.price-fold-body{padding-bottom:2px}
+/* 基本料金の補足は開閉にせず、そのまま読める形で常時表示 */
+.basic-notes{margin:12px 0 4px}
+.basic-notes .note:first-child{margin-top:0}
+@media(min-width:761px){
+  /* PCでは開閉ボタンに見せない（従来の見出しのまま） */
+  .price-fold>summary{cursor:default}
+  .price-fold>summary::after{display:none}
+}
+@media(max-width:760px){
+  /* スマホ・タブレット縦: 見出しをタップできるバーにして、閉じていることが分かる形に */
+  .price-fold{margin-top:22px}
+  .price-fold>summary{
+    font-size:1.05rem;margin:0;
+    background:var(--glass-strong);border:1px solid var(--glass-line);border-radius:8px;
+    padding:13px 16px;box-shadow:var(--shadow-sm);
+  }
+  .price-fold[open ]>summary{margin-bottom:12px}
+}
 </style>
 <style>
 #gh-download[disabled]{opacity:.55;cursor:wait}
@@ -2383,7 +2463,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </section>
 <!-- PRICE: VIDEO + CLIP (common) -->
 <section class="section" id="price" style="padding-top:6px">
-<div class="wrap reveal" style="animation-delay: 70ms;">
+<div class="wrap reveal inview" style="animation-delay: 70ms;">
 <div class="glass" style="padding:0;overflow:hidden">
 <div class="rate-head fmt-long"><h2>料金表｜通常動画・切り抜き</h2><span>共通料金／ショート動画・長尺動画・配信切り抜き／お見積もり・ご相談は無料／表示価格は税別</span></div>
 <div class="rate-body" style="box-shadow:none">
@@ -2400,11 +2480,13 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <tr><td>〜10分（長尺）</td><td class="num" data-label="カットのみ">3,000円〜</td><td class="num" data-label="カット＋テロップ">5,000円〜</td><td class="num" data-label="フル編集">7,000円〜</td></tr>
 <tr><td>10分超（追加1分ごと）</td><td class="num" data-label="カットのみ">＋500円</td><td class="num" data-label="カット＋テロップ">＋1,000円</td><td class="num" data-label="フル編集">＋1,500円</td></tr>
 </tbody></table></div>
+<div class="basic-notes">
 <p class="note">※表の時間は完成尺（編集後の長さ）です。10分超は「〜10分」の料金に、超過分（1分ごと）を加算します。縦型・横型どちらも対応。通常動画も切り抜きも、この表の料金で同じです。</p>
 <p class="note">※切り抜きの基本料金は、切り抜き箇所をご指定いただいた場合の料金です。配信アーカイブは、該当箇所のタイムスタンプ指定がスムーズです。</p>
 <p class="note">※<b>切り抜き箇所の指定がない場合は、選定作業として追加料金がかかります</b>（オプション「切り抜き箇所の選定」／1本 1,000円〜）。元動画の長さで金額が変わる場合があり、着手前にお見積もりでご提示します。</p>
 <p class="note">納期の目安は<a href="#delivery">「納期の目安」</a>をご確認ください。</p>
-<h3 class="block">月額プラン（共通）</h3>
+</div>
+<details class="price-fold js-fold"><summary>月額プラン（共通）</summary><div class="price-fold-body">
 <p class="note" style="margin-top:0">毎月まとめて頼むとお得なプランです。全プラン フル編集／通常動画・切り抜き共通。</p>
 <div class="price-wrap"><table class="price monthly-table"><thead><tr><th>プラン</th><th class="num">月額料金</th><th class="num">1本あたり</th></tr></thead>
 <tbody>
@@ -2414,7 +2496,8 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <tr><td class="cell plan-cell" data-label="プラン"><span class="plan-badge">D</span>〜10分（月8本まで）</td><td class="num" data-label="月額料金">47,600円</td><td class="num" data-label="1本あたり">5,950円<span class="save">15％引</span></td></tr>
 </tbody></table></div>
 <p class="note">※上限を超えた分は単品料金で追加可。表にない本数はお見積もり。</p>
-<h3 class="block">オプション一覧</h3>
+</div></details>
+<details class="price-fold js-fold"><summary>オプション一覧</summary><div class="price-fold-body">
 <p class="note" style="margin-top:0">以下のオプションは通常動画・切り抜きのどちらにもご利用いただけます。</p>
 <div class="price-wrap"><table class="price option-table"><thead><tr><th>項目</th><th class="num">料金</th></tr></thead>
 <tbody>
@@ -2427,6 +2510,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <tr><td>切り抜き箇所の選定</td><td class="num">1,000円／本〜</td></tr>
 </tbody></table></div>
 <p class="note">※金額は目安です。内容により変わる場合は、着手前にお見積もりでご案内します。</p>
+</div></details>
 <a class="backlink up" href="#price">料金表の先頭へ戻る</a>
 </div>
 </div>
@@ -2434,15 +2518,15 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </section>
 <!-- DELIVERY -->
 <section class="section" id="delivery">
-<div class="wrap reveal" style="animation-delay: 140ms;">
+<div class="wrap reveal inview" style="animation-delay: 140ms;">
 <p class="kicker">Schedule</p>
 <h2>納期の目安</h2>
 <p class="sub" style="margin-bottom:18px">素材が揃ってから、初稿までの目安です。</p>
 <div class="delivery-grid">
-<div class="delivery-card glass reveal" style="animation-delay: 210ms;"><span class="d-len">〜3分</span><span class="d-days"><b>3</b><span>営業日〜</span></span><span class="d-label">ショートなど</span></div>
-<div class="delivery-card glass reveal" style="animation-delay: 0ms;"><span class="d-len">〜10分</span><span class="d-days"><b>5</b><span>営業日〜</span></span><span class="d-label">短めの長尺</span></div>
-<div class="delivery-card glass reveal" style="animation-delay: 70ms;"><span class="d-len">〜30分</span><span class="d-days"><b>10</b><span>営業日〜</span></span><span class="d-label">長尺</span></div>
-<div class="delivery-card glass reveal" style="animation-delay: 140ms;"><span class="d-len">〜60分</span><span class="d-days"><b>14</b><span>営業日〜</span></span><span class="d-label">長尺・大ボリューム</span></div>
+<div class="delivery-card glass reveal inview" style="animation-delay: 210ms;"><span class="d-len">〜3分</span><span class="d-days"><b>3</b><span>営業日〜</span></span><span class="d-label">ショートなど</span></div>
+<div class="delivery-card glass reveal inview" style="animation-delay: 0ms;"><span class="d-len">〜10分</span><span class="d-days"><b>5</b><span>営業日〜</span></span><span class="d-label">短めの長尺</span></div>
+<div class="delivery-card glass reveal inview" style="animation-delay: 70ms;"><span class="d-len">〜30分</span><span class="d-days"><b>10</b><span>営業日〜</span></span><span class="d-label">長尺</span></div>
+<div class="delivery-card glass reveal inview" style="animation-delay: 140ms;"><span class="d-len">〜60分</span><span class="d-days"><b>14</b><span>営業日〜</span></span><span class="d-label">長尺・大ボリューム</span></div>
 </div>
 <p class="delivery-note">通常動画・切り抜き共通 ／ 営業日は月・火・木・金・土（水曜・日曜・祝日はお休み）<br>※正式な日程はお見積もり時にご案内します</p>
 <h3 class="block">ご依頼の流れ</h3>
@@ -2462,21 +2546,21 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <p class="kicker">Guide</p>
 <h2>ご依頼について</h2>
 <div class="guide-grid">
-<div class="guide-box glass reveal" style="animation-delay: 70ms;"><h3>基本ルール</h3><ul>
+<details class="guide-box glass fold-guide js-fold reveal" style="animation-delay: 70ms;"><summary>基本ルール</summary><ul>
 <li>修正は2回まで無料（内容をまとめて1回としてカウント）</li>
 <li>納品：MP4／Google Drive</li>
 <li>お支払い：銀行振込・納品後7日以内</li>
 <li>素材データは納品後3か月保管</li>
-</ul></div>
-<div class="guide-box glass reveal" style="animation-delay: 140ms;"><h3>追加料金・実績公開</h3><ul>
+</ul></details>
+<details class="guide-box glass fold-guide js-fold reveal" style="animation-delay: 140ms;"><summary>追加料金・実績公開</summary><ul>
 <li>追加料金がある場合は、作業前にお見積もりします</li>
 <li>実績掲載は事前許可をいただいた場合のみ</li>
 <li>掲載を許可いただける場合、基本料金から5％割引</li>
 <li>フル編集には通常のBGM・SE選定と挿入を含みます</li>
-</ul></div>
+</ul></details>
 </div>
 <p class="note">※編集者側のミスによる修正は回数に含みません。大幅な内容変更や特別な素材探しは追加料金となる場合があります。</p>
-<div class="guide-box glass reveal" style="margin-top: 18px; animation-delay: 210ms;"><h3>ご用意いただく素材</h3>
+<details class="guide-box glass fold-guide js-fold reveal" style="margin-top: 18px; animation-delay: 210ms;"><summary>ご用意いただく素材</summary>
 <p class="note" style="margin:0 0 12px">ご依頼確定後、以下の素材をお送りください。揃っていないものがあっても大丈夫です。お問い合わせの際にご相談ください。</p>
 <ul class="mat-list">
 <li>元動画（MP4形式がおすすめです）／配信の場合はアーカイブのURL</li>
@@ -2488,13 +2572,13 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <li>NG表現・表記のルール（あれば）</li>
 </ul>
 <p class="note">素材はGoogle Driveでの共有がおすすめです。素材集めからお任せいただく場合は、追加料金（オプション「追加素材のリサーチ」）がかかります。</p>
-</div>
-<div class="guide-box glass reveal" style="margin-top: 18px; animation-delay: 0ms;"><h3>キャンセル・変更について</h3><ul>
+</details>
+<details class="guide-box glass fold-guide js-fold reveal" style="margin-top: 18px; animation-delay: 0ms;"><summary>キャンセル・変更について</summary><ul>
 <li>編集に着手する前であれば、キャンセル料はかかりません</li>
 <li>着手後のキャンセルは、進捗分の料金をお支払いいただきます</li>
 <li>初稿提出後のキャンセルは、基本料金の全額をお支払いいただきます</li>
 <li>納期や内容の変更は、早めにご相談いただければ可能な範囲で対応します</li>
-</ul></div>
+</ul></details>
 </div>
 </section>
 <!-- FAQ -->
@@ -2534,11 +2618,13 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <button class="discord-copy" id="discord-copy" type="button">IDをコピーする</button>
 <span aria-live="polite" class="discord-copied" id="discord-copied"></span>
 </div>
+<details class="fold-inline js-fold"><summary>フレンド追加の手順を見る</summary>
 <ol class="discord-steps">
 <li>上のボタンでID「iirohaa_74022」をコピーする</li>
 <li>Discordを開いて「フレンド」→「フレンドを追加」を選ぶ</li>
 <li>IDを貼り付けて送信 → 承認されたらDMでご相談内容を送ってください</li>
 </ol>
+</details>
 <div class="discord-actions">
 <a class="discord-open" href="https://discord.com/app" rel="noopener noreferrer" target="_blank">Discordを開く <span aria-hidden="true">↗</span></a>
 <span class="discord-note">アプリが入っている場合はアプリが開きます。ブラウザ版からでもフレンド追加できます。</span>
@@ -2673,6 +2759,14 @@ navigator.clipboard.writeText(text).then(ok,fallback);
 })();
 </script>
 
+<script>
+(function(){
+/* 折りたたみ（補足・ガイド・手順）は、広い画面では最初から開いて表示する。
+   スマホでは閉じた状態で始まり、タップで開く */
+if(window.innerWidth<761)return;
+document.querySelectorAll("details.js-fold").forEach(function(d){d.open=true;});
+})();
+</script>
 
 
 </body></html>
