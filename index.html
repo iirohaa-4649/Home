@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="anim-ready" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 14.857142px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px;"><head><style>:root{--header-height:0px;--bottom-padding:14px}body{padding-top:var(--header-height,0)}</style><script>!function(){var r=document.getElementById('root');if(!r)return;new MutationObserver(function(m,o){if(r.children.length>0){document.body.style.paddingTop='0';o.disconnect()}}).observe(r,{childList:true})}()</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<html lang="ja" class="anim-ready" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 14.857142px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px; --header-height: 0px; --bottom-padding: 14px;"><head><style>:root{--header-height:0px;--bottom-padding:14px}body{padding-top:var(--header-height,0)}</style><script>!function(){var r=document.getElementById('root');if(!r)return;new MutationObserver(function(m,o){if(r.children.length>0){document.body.style.paddingTop='0';o.disconnect()}}).observe(r,{childList:true})}()</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
 <meta content="light dark" name="color-scheme">
@@ -1613,6 +1613,50 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
   }
   .price-fold[open ]>summary{margin-bottom:12px}
 }
+/* ===== TIER ROW PASS: 含む／含まない一覧（ティアカード）はスマホでも横並び ===== */
+/* 縦積みだと3枚ぶんスクロールが長くなるので、スマホでもPCと同じ3列にし、
+   狭い幅に合わせて文字と余白を詰める。行は「項目名／✓含む・―」を上下2段にして潰れないようにする */
+@media(max-width:760px){
+  .tier-grid{grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}
+  .tier-card{padding:12px 9px 7px}
+  .tier-card b{font-size:.8rem;line-height:1.45;margin-bottom:6px}
+  .tier-card ul{font-size:.76rem}
+  .tier-card li{flex-direction:column;align-items:flex-start;gap:1px;padding:5px 0;line-height:1.4}
+  .tier-card li .mark{font-size:.82rem;white-space:nowrap}
+  .tier-card li .mark.off{font-size:.82rem}
+  /* バッジはカード上端に小さく重ね、見出しの右余白は付けない（幅が足りないため） */
+  .tier-badge{top:-8px;right:6px;font-size:.6rem;padding:2px 6px;letter-spacing:.02em}
+  .tier-card.is-standard b{padding-right:0}
+}
+/* ===== BASIC ROW FOLD PASS: 基本料金は尺ごと（〜90秒／〜3分／〜10分／10分超）にタップで開く ===== */
+/* スマホ・タブレット縦では各尺の行を閉じたカードにし、見出し（尺）のタップで
+   その尺の3料金（カットのみ／カット＋テロップ／フル編集）が開く。
+   PCでは従来どおり表のまま常時表示する */
+.basic-tap-hint{display:none}
+@media(max-width:760px){
+  .basic-tap-hint{display:block;margin:0 0 8px}
+  table.price.basic-table tbody td:first-child{
+    cursor:pointer;position:relative;
+    padding-right:34px !important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  table.price.basic-table tbody td:first-child::after{
+    content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--blue);font-weight:700;font-size:1rem;line-height:1;
+  }
+  table.price.basic-table tbody tr.is-open td:first-child::after{content:"−"}
+  /* 閉じている行は尺の見出しだけ見せ、料金セルは隠す */
+  table.price.basic-table tbody tr:not(.is-open) td.num{display:none !important}
+  table.price.basic-table tbody tr:not(.is-open){padding-bottom:12px !important}
+  table.price.basic-table tbody tr:not(.is-open) td:first-child{
+    border-bottom:none !important;padding-bottom:0 !important;margin-bottom:0 !important;
+  }
+  table.price.basic-table tbody td:first-child:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  /* 編集者用モードでは金額を直せるよう、閉じずに常時表示する */
+  body.editor-on table.price.basic-table tbody tr td.num{display:flex !important}
+  body.editor-on table.price.basic-table tbody td:first-child{cursor:text}
+  body.editor-on table.price.basic-table tbody td:first-child::after{display:none}
+}
 </style>
 <style>
 #gh-download[disabled]{opacity:.55;cursor:wait}
@@ -2473,12 +2517,13 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <div class="tier-card"><b>カット＋テロップ</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark">✓ 含む</span></li><li><span>SE・BGM</span><span class="mark off">―</span></li></ul></div>
 <div class="tier-card is-standard"><span class="tier-badge">月額の基準</span><b>フル編集</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark">✓ 含む</span></li><li><span>SE・BGM</span><span class="mark">✓ 含む</span></li></ul></div>
 </div>
+<p class="note basic-tap-hint">各尺の見出しをタップすると、その尺の料金が開きます。</p>
 <div class="price-wrap"><table class="price basic-table"><thead><tr><th>完成尺</th><th class="num">カットのみ</th><th class="num">カット＋テロップ</th><th class="num">フル編集（＋SE・BGM）</th></tr></thead>
 <tbody>
-<tr><td>〜90秒（ショート）</td><td class="num" data-label="カットのみ">1,000円〜</td><td class="num" data-label="カット＋テロップ">2,000円〜</td><td class="num" data-label="フル編集">3,000円〜</td></tr>
-<tr><td>〜3分（ショート）</td><td class="num" data-label="カットのみ">1,500円〜</td><td class="num" data-label="カット＋テロップ">3,000円〜</td><td class="num" data-label="フル編集">4,000円〜</td></tr>
-<tr><td>〜10分（長尺）</td><td class="num" data-label="カットのみ">3,000円〜</td><td class="num" data-label="カット＋テロップ">5,000円〜</td><td class="num" data-label="フル編集">7,000円〜</td></tr>
-<tr><td>10分超（追加1分ごと）</td><td class="num" data-label="カットのみ">＋500円</td><td class="num" data-label="カット＋テロップ">＋1,000円</td><td class="num" data-label="フル編集">＋1,500円</td></tr>
+<tr><td role="button" tabindex="0" aria-expanded="false">〜90秒（ショート）</td><td class="num" data-label="カットのみ">1,000円〜</td><td class="num" data-label="カット＋テロップ">2,000円〜</td><td class="num" data-label="フル編集">3,000円〜</td></tr>
+<tr><td role="button" tabindex="0" aria-expanded="false">〜3分（ショート）</td><td class="num" data-label="カットのみ">1,500円〜</td><td class="num" data-label="カット＋テロップ">3,000円〜</td><td class="num" data-label="フル編集">4,000円〜</td></tr>
+<tr><td role="button" tabindex="0" aria-expanded="false">〜10分（長尺）</td><td class="num" data-label="カットのみ">3,000円〜</td><td class="num" data-label="カット＋テロップ">5,000円〜</td><td class="num" data-label="フル編集">7,000円〜</td></tr>
+<tr><td role="button" tabindex="0" aria-expanded="false">10分超（追加1分ごと）</td><td class="num" data-label="カットのみ">＋500円</td><td class="num" data-label="カット＋テロップ">＋1,000円</td><td class="num" data-label="フル編集">＋1,500円</td></tr>
 </tbody></table></div>
 <div class="basic-notes">
 <p class="note">※表の時間は完成尺（編集後の長さ）です。10分超は「〜10分」の料金に、超過分（1分ごと）を加算します。縦型・横型どちらも対応。通常動画も切り抜きも、この表の料金で同じです。</p>
@@ -2531,36 +2576,37 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <p class="delivery-note">通常動画・切り抜き共通 ／ 営業日は月・火・木・金・土（水曜・日曜・祝日はお休み）<br>※正式な日程はお見積もり時にご案内します</p>
 <h3 class="block">ご依頼の流れ</h3>
 <ol class="flow">
-<li class="flow-start glass reveal" style="animation-delay: 210ms;"><span class="n">1</span><b>お問い合わせ</b><p>動画の内容・本数・ご希望納期をお知らせください。</p></li>
-<li class="glass reveal" style="animation-delay: 0ms;"><span class="n">2</span><b>内容確認・お見積もり</b><p>作業内容と料金、スケジュールをご案内します。</p></li>
-<li class="glass reveal" style="animation-delay: 70ms;"><span class="n">3</span><b>ご依頼確定・素材共有</b><p>お見積もりにご了承後、素材や編集のご希望をお送りください。</p></li>
-<li class="glass reveal" style="animation-delay: 140ms;"><span class="n">4</span><b>初稿確認・修正</b><p>初稿をご確認いただき、必要に応じて修正します（2回まで無料）。</p></li>
-<li class="glass reveal" style="animation-delay: 210ms;"><span class="n">5</span><b>納品</b><p>修正完了後、完成した動画データをお渡しします。</p></li>
+<li class="flow-start glass reveal inview" style="animation-delay: 210ms;"><span class="n">1</span><b>お問い合わせ</b><p>動画の内容・本数・ご希望納期をお知らせください。</p></li>
+<li class="glass reveal inview" style="animation-delay: 0ms;"><span class="n">2</span><b>内容確認・お見積もり</b><p>作業内容と料金、スケジュールをご案内します。</p></li>
+<li class="glass reveal inview" style="animation-delay: 70ms;"><span class="n">3</span><b>ご依頼確定・素材共有</b><p>お見積もりにご了承後、素材や編集のご希望をお送りください。</p></li>
+<li class="glass reveal inview" style="animation-delay: 140ms;"><span class="n">4</span><b>初稿確認・修正</b><p>初稿をご確認いただき、必要に応じて修正します（2回まで無料）。</p></li>
+<li class="glass reveal inview" style="animation-delay: 210ms;"><span class="n">5</span><b>納品</b><p>修正完了後、完成した動画データをお渡しします。</p></li>
 </ol>
 <p class="note">※混み具合や内容により前後する場合があります。</p>
 </div>
 </section>
 <!-- COMMON TERMS -->
 <section class="section" id="terms">
-<div class="wrap reveal" style="animation-delay: 0ms;">
+<div class="wrap reveal inview" style="animation-delay: 0ms;">
 <p class="kicker">Guide</p>
 <h2>ご依頼について</h2>
 <div class="guide-grid">
-<details class="guide-box glass fold-guide js-fold reveal" style="animation-delay: 70ms;"><summary>基本ルール</summary><ul>
+<details class="guide-box glass fold-guide js-fold reveal inview" style="animation-delay: 70ms;"><summary>基本ルール</summary><ul>
 <li>修正は2回まで無料（内容をまとめて1回としてカウント）</li>
 <li>納品：MP4／Google Drive</li>
 <li>お支払い：銀行振込・納品後7日以内</li>
 <li>素材データは納品後3か月保管</li>
-</ul></details>
-<details class="guide-box glass fold-guide js-fold reveal" style="animation-delay: 140ms;"><summary>追加料金・実績公開</summary><ul>
+</ul>
+<p class="note">※編集者側のミスによる修正は回数に含みません。大幅な内容変更や特別な素材探しは追加料金となる場合があります。</p>
+</details>
+<details class="guide-box glass fold-guide js-fold reveal inview" style="animation-delay: 140ms;"><summary>追加料金・実績公開</summary><ul>
 <li>追加料金がある場合は、作業前にお見積もりします</li>
 <li>実績掲載は事前許可をいただいた場合のみ</li>
 <li>掲載を許可いただける場合、基本料金から5％割引</li>
 <li>フル編集には通常のBGM・SE選定と挿入を含みます</li>
 </ul></details>
 </div>
-<p class="note">※編集者側のミスによる修正は回数に含みません。大幅な内容変更や特別な素材探しは追加料金となる場合があります。</p>
-<details class="guide-box glass fold-guide js-fold reveal" style="margin-top: 18px; animation-delay: 210ms;"><summary>ご用意いただく素材</summary>
+<details class="guide-box glass fold-guide js-fold reveal inview" style="margin-top: 18px; animation-delay: 210ms;"><summary>ご用意いただく素材</summary>
 <p class="note" style="margin:0 0 12px">ご依頼確定後、以下の素材をお送りください。揃っていないものがあっても大丈夫です。お問い合わせの際にご相談ください。</p>
 <ul class="mat-list">
 <li>元動画（MP4形式がおすすめです）／配信の場合はアーカイブのURL</li>
@@ -2573,7 +2619,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </ul>
 <p class="note">素材はGoogle Driveでの共有がおすすめです。素材集めからお任せいただく場合は、追加料金（オプション「追加素材のリサーチ」）がかかります。</p>
 </details>
-<details class="guide-box glass fold-guide js-fold reveal" style="margin-top: 18px; animation-delay: 0ms;"><summary>キャンセル・変更について</summary><ul>
+<details class="guide-box glass fold-guide js-fold reveal inview" style="margin-top: 18px; animation-delay: 0ms;"><summary>キャンセル・変更について</summary><ul>
 <li>編集に着手する前であれば、キャンセル料はかかりません</li>
 <li>着手後のキャンセルは、進捗分の料金をお支払いいただきます</li>
 <li>初稿提出後のキャンセルは、基本料金の全額をお支払いいただきます</li>
@@ -2583,7 +2629,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </section>
 <!-- FAQ -->
 <section class="section" id="faq">
-<div class="wrap reveal" style="animation-delay: 70ms;">
+<div class="wrap reveal inview" style="animation-delay: 70ms;">
 <p class="kicker">FAQ</p>
 <h2>よくあるご質問</h2>
 <p class="sub">初めてご依頼いただく方からよくいただくご質問をまとめました。</p>
@@ -2601,7 +2647,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </section>
 <!-- CONTACT -->
 <section class="section" id="contact">
-<div class="wrap reveal" style="animation-delay: 140ms;">
+<div class="wrap reveal inview" style="animation-delay: 140ms;">
 <p class="kicker">Contact</p>
 <h2>お問い合わせ</h2>
 <p class="sub">ご相談・お見積もりは無料です。分かる範囲で入力して、送信用の文章を作成してください。</p>
@@ -2631,7 +2677,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </div>
 </div>
 </div>
-<form class="contact-form glass reveal" id="inquiry-form" novalidate="" style="animation-delay: 210ms;">
+<form class="contact-form glass reveal inview" id="inquiry-form" novalidate="" style="animation-delay: 210ms;">
 <div class="form-grid">
 <div class="field"><label for="f-name">お名前・活動名<span class="req">必須</span></label><input autocomplete="name" id="f-name" name="name" placeholder="例：○○（ゲーム実況）" type="text"></div>
 <div class="field"><label for="f-contact">返信先<span class="req">必須</span></label><input id="f-contact" name="contact" placeholder="メールアドレス、またはチャットのアカウント名" type="text"><p class="hint">返信を受け取りたい連絡先をご記入ください。</p></div>
@@ -2765,6 +2811,33 @@ navigator.clipboard.writeText(text).then(ok,fallback);
    スマホでは閉じた状態で始まり、タップで開く */
 if(window.innerWidth<761)return;
 document.querySelectorAll("details.js-fold").forEach(function(d){d.open=true;});
+})();
+</script>
+<script>
+(function(){
+/* 基本料金：尺ごと（〜90秒／〜3分／〜10分／10分超）の行をタップで開閉する。
+   開閉の見た目はCSS側（〜760pxのみ）で、広い画面では表のまま常時表示される。
+   編集者用モードでは金額を書き換えるため、タップで閉じないようにする */
+var rows=document.querySelectorAll("table.price.basic-table tbody tr");
+rows.forEach(function(tr){
+var head=tr.querySelector("td:first-child");
+if(!head)return;
+head.setAttribute("role","button");
+head.setAttribute("tabindex","0");
+head.setAttribute("aria-expanded","false");
+function toggle(){
+if(document.body.classList.contains("editor-on"))return;
+var open=tr.classList.toggle("is-open");
+head.setAttribute("aria-expanded",String(open));
+}
+head.addEventListener("click",toggle);
+head.addEventListener("keydown",function(e){
+if(e.key!=="Enter"&&e.key!==" ")return;
+if(document.body.classList.contains("editor-on"))return;
+e.preventDefault();
+toggle();
+});
+});
 })();
 </script>
 
