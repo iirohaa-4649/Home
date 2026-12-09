@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="anim-ready" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 14.857142px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px; --header-height: 0px; --bottom-padding: 14px;"><head><style>:root{--header-height:0px;--bottom-padding:14px}body{padding-top:var(--header-height,0)}</style><script>!function(){var r=document.getElementById('root');if(!r)return;new MutationObserver(function(m,o){if(r.children.length>0){document.body.style.paddingTop='0';o.disconnect()}}).observe(r,{childList:true})}()</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<html lang="ja" class="anim-ready" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 14.857142px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 14.857142px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px;"><head><style>:root{--header-height:0px;--bottom-padding:14px}body{padding-top:var(--header-height,0)}</style><script>!function(){var r=document.getElementById('root');if(!r)return;new MutationObserver(function(m,o){if(r.children.length>0){document.body.style.paddingTop='0';o.disconnect()}}).observe(r,{childList:true})}()</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
 <meta content="light dark" name="color-scheme">
@@ -919,7 +919,7 @@ footer.site::before{background-color:rgba(0,102,230,.5)}
 .tier-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--hair)}
 .tier-card li:last-child{border-bottom:none}
 .tier-card li span{color:var(--muted)}
-.tier-card li .mark{font-weight:700;color:var(--blue-deep)}
+.tier-card li .mark{font-weight:700;color:var(--blue-deep);font-size:1.1rem;line-height:1.25}
 .tier-card li .mark.off{color:var(--muted);font-weight:500}
 .tier-badge{position:absolute;top:-10px;right:12px;background:var(--blue);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:3px}
 /* basic price tables: zebra rows + highlighted standard column */
@@ -1595,6 +1595,13 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 .price-fold>summary::after{content:"＋";margin-left:auto;color:var(--blue);font-weight:700;font-size:1rem;flex:none}
 .price-fold[open ]>summary::after{content:"−"}
 .price-fold-body{padding-bottom:2px}
+/* 見出し（タイトル）の中に入れた補足文：タイトルの下に小さく添える */
+.price-fold>summary{flex-wrap:wrap}
+.price-fold>summary .fold-sub{
+  flex:1 1 100%;order:2;margin-top:3px;
+  font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:.8rem;
+  color:var(--muted);letter-spacing:0;line-height:1.65;
+}
 /* 基本料金の補足は開閉にせず、そのまま読める形で常時表示 */
 .basic-notes{margin:12px 0 4px}
 .basic-notes .note:first-child{margin-top:0}
@@ -1615,15 +1622,15 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 }
 /* ===== TIER ROW PASS: 含む／含まない一覧（ティアカード）はスマホでも横並び ===== */
 /* 縦積みだと3枚ぶんスクロールが長くなるので、スマホでもPCと同じ3列にし、
-   狭い幅に合わせて文字と余白を詰める。行は「項目名／✓含む・―」を上下2段にして潰れないようにする */
+   狭い幅に合わせて文字と余白を詰める。行は「項目名／○・×」を上下2段にして潰れないようにする */
 @media(max-width:760px){
   .tier-grid{grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}
   .tier-card{padding:12px 9px 7px}
   .tier-card b{font-size:.8rem;line-height:1.45;margin-bottom:6px}
   .tier-card ul{font-size:.76rem}
   .tier-card li{flex-direction:column;align-items:flex-start;gap:1px;padding:5px 0;line-height:1.4}
-  .tier-card li .mark{font-size:.82rem;white-space:nowrap}
-  .tier-card li .mark.off{font-size:.82rem}
+  .tier-card li .mark{font-size:1rem;white-space:nowrap}
+  .tier-card li .mark.off{font-size:1rem}
   /* バッジはカード上端に小さく重ね、見出しの右余白は付けない（幅が足りないため） */
   .tier-badge{top:-8px;right:6px;font-size:.6rem;padding:2px 6px;letter-spacing:.02em}
   .tier-card.is-standard b{padding-right:0}
@@ -1660,6 +1667,58 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </style>
 <style>
 #gh-download[disabled]{opacity:.55;cursor:wait}
+</style>
+<style>
+/* ===== AVAILABILITY CALENDAR ===== */
+.cal-card{padding:22px 24px}
+@media(max-width:640px){.cal-card{padding:18px 14px}}
+.cal-legend{display:flex;flex-wrap:wrap;gap:7px 18px;margin:0 0 16px;font-size:.85rem}
+.cal-legend>span{display:inline-flex;align-items:center;gap:6px}
+.cal-mk{font-weight:700;font-size:1.05rem;line-height:1}
+.mk-open{color:var(--blue)}
+.mk-busy{color:#d97706}
+.mk-full{color:#c0392b}
+.mk-closed{display:inline-block;width:12px;height:12px;border-radius:3px;background:#c3ccd6}
+.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.cal-months{grid-template-columns:1fr;gap:22px}}
+.cal-month h3{margin:0 0 10px;font-size:1.05rem;font-weight:900;font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:var(--navy)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{text-align:center;font-size:.74rem;color:var(--muted);font-weight:700;padding:2px 0}
+.cal-dow.sun{color:#c0392b}
+.cal-dow.sat{color:var(--blue)}
+.cal-day{
+  font:inherit;border:1px solid var(--hair);background:var(--glass-strong);border-radius:8px;
+  min-height:3.1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:4px 0 5px;cursor:default;color:var(--ink);width:100%;
+}
+.cal-day .cal-d{font-size:.92rem;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.cal-day .cal-m{font-size:.95rem;font-weight:700;line-height:1.25;height:1.25em}
+.cal-day.st-open{background:rgba(0,102,230,.10);border-color:rgba(0,102,230,.38);cursor:pointer}
+.cal-day.st-open .cal-m{color:var(--blue)}
+.cal-day.st-open:hover{border-color:var(--blue)}
+.cal-day.st-busy{background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.42);cursor:pointer}
+.cal-day.st-busy .cal-m{color:#d97706}
+.cal-day.st-busy:hover{border-color:#d97706}
+.cal-day.st-full{background:rgba(192,57,43,.05);color:var(--muted)}
+.cal-day.st-full .cal-m{color:#c0392b}
+.cal-day.st-closed,.cal-day.st-past{background:rgba(13,27,46,.045);color:#9aa7b5;border-color:transparent}
+.cal-day.st-closed .cal-m{color:#9aa7b5;font-size:.72rem;font-weight:500}
+.cal-day.st-past .cal-m{color:transparent}
+.cal-day.is-today{box-shadow:inset 0 0 0 2px var(--sky)}
+.cal-day.is-selected{box-shadow:0 0 0 2px var(--glass-strong),0 0 0 4.5px var(--blue)}
+.cal-day.is-empty{background:transparent;border:none;min-height:0;padding:0}
+.cal-picked{margin:14px 0 0;font-size:.9rem;font-weight:700;color:var(--blue-deep)}
+.cal-picked:empty{margin:0}
+.cal-editor-hint{display:none}
+body.editor-on .cal-editor-hint{display:block}
+body.editor-on .cal-day:not(.is-empty){cursor:pointer}
+body.editor-on .cal-day:not(.is-empty):hover{box-shadow:inset 0 0 0 2px var(--blue)}
+@media (prefers-color-scheme: dark){
+  .mk-closed{background:#5a6b82}
+  .cal-day.st-closed,.cal-day.st-past{background:rgba(255,255,255,.05);color:#7286a0}
+  .cal-day.st-closed .cal-m{color:#7286a0}
+  .cal-day.is-selected{box-shadow:0 0 0 2px var(--glass-strong),0 0 0 4.5px var(--sky)}
+}
 </style>
 <script>(function(){
   try {
@@ -2429,6 +2488,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <a href="https://www.foriio.com/iirohaa-4649" rel="noopener noreferrer" target="_blank">ポートフォリオ <span aria-hidden="true" style="font-size:.85em;opacity:.85">↗</span></a>
 <a href="#price">料金</a>
 <a href="#delivery">納期の目安</a>
+<a href="#calendar">空き状況</a>
 <a href="#terms">ご依頼について</a>
 <a href="#faq">よくある質問</a>
 <a class="cta" href="#contact">お問い合わせ</a>
@@ -2508,31 +2568,31 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <!-- PRICE: VIDEO + CLIP (common) -->
 <section class="section" id="price" style="padding-top:6px">
 <div class="wrap reveal inview" style="animation-delay: 70ms;">
+<p class="kicker">Price</p>
+<h2 style="font-size:clamp(1.3rem,3vw,1.6rem);margin-bottom:16px">料金</h2>
 <div class="glass" style="padding:0;overflow:hidden">
 <div class="rate-head fmt-long"><h2>料金表｜通常動画・切り抜き</h2><span>共通料金／ショート動画・長尺動画・配信切り抜き／お見積もり・ご相談は無料／表示価格は税別</span></div>
 <div class="rate-body" style="box-shadow:none">
 <h3 class="block">基本料金（共通）</h3>
 <div aria-label="編集内容の違い" class="tier-grid">
-<div class="tier-card"><b>カットのみ</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark off">―</span></li><li><span>SE・BGM</span><span class="mark off">―</span></li></ul></div>
-<div class="tier-card"><b>カット＋テロップ</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark">✓ 含む</span></li><li><span>SE・BGM</span><span class="mark off">―</span></li></ul></div>
-<div class="tier-card is-standard"><span class="tier-badge">月額の基準</span><b>フル編集</b><ul><li><span>カット</span><span class="mark">✓ 含む</span></li><li><span>テロップ</span><span class="mark">✓ 含む</span></li><li><span>SE・BGM</span><span class="mark">✓ 含む</span></li></ul></div>
+<div class="tier-card"><b>カットのみ</b><ul><li><span>カット</span><span class="mark">○</span></li><li><span>テロップ</span><span class="mark off">×</span></li><li><span>SE・BGM</span><span class="mark off">×</span></li></ul></div>
+<div class="tier-card"><b>カット＋テロップ</b><ul><li><span>カット</span><span class="mark">○</span></li><li><span>テロップ</span><span class="mark">○</span></li><li><span>SE・BGM</span><span class="mark off">×</span></li></ul></div>
+<div class="tier-card is-standard"><span class="tier-badge">月額の基準</span><b>フル編集</b><ul><li><span>カット</span><span class="mark">○</span></li><li><span>テロップ</span><span class="mark">○</span></li><li><span>SE・BGM</span><span class="mark">○</span></li></ul></div>
 </div>
 <p class="note basic-tap-hint">各尺の見出しをタップすると、その尺の料金が開きます。</p>
 <div class="price-wrap"><table class="price basic-table"><thead><tr><th>完成尺</th><th class="num">カットのみ</th><th class="num">カット＋テロップ</th><th class="num">フル編集（＋SE・BGM）</th></tr></thead>
 <tbody>
-<tr><td role="button" tabindex="0" aria-expanded="false">〜90秒（ショート）</td><td class="num" data-label="カットのみ">1,000円〜</td><td class="num" data-label="カット＋テロップ">2,000円〜</td><td class="num" data-label="フル編集">3,000円〜</td></tr>
-<tr><td role="button" tabindex="0" aria-expanded="false">〜3分（ショート）</td><td class="num" data-label="カットのみ">1,500円〜</td><td class="num" data-label="カット＋テロップ">3,000円〜</td><td class="num" data-label="フル編集">4,000円〜</td></tr>
-<tr><td role="button" tabindex="0" aria-expanded="false">〜10分（長尺）</td><td class="num" data-label="カットのみ">3,000円〜</td><td class="num" data-label="カット＋テロップ">5,000円〜</td><td class="num" data-label="フル編集">7,000円〜</td></tr>
+<tr class=""><td role="button" tabindex="0" aria-expanded="false">〜90秒（ショート）</td><td class="num" data-label="カットのみ">1,000円〜</td><td class="num" data-label="カット＋テロップ">2,000円〜</td><td class="num" data-label="フル編集">3,000円〜</td></tr>
+<tr class=""><td role="button" tabindex="0" aria-expanded="false">〜3分（ショート）</td><td class="num" data-label="カットのみ">1,500円〜</td><td class="num" data-label="カット＋テロップ">3,000円〜</td><td class="num" data-label="フル編集">4,000円〜</td></tr>
+<tr class=""><td role="button" tabindex="0" aria-expanded="false">〜10分（長尺）</td><td class="num" data-label="カットのみ">3,000円〜</td><td class="num" data-label="カット＋テロップ">5,000円〜</td><td class="num" data-label="フル編集">7,000円〜</td></tr>
 <tr><td role="button" tabindex="0" aria-expanded="false">10分超（追加1分ごと）</td><td class="num" data-label="カットのみ">＋500円</td><td class="num" data-label="カット＋テロップ">＋1,000円</td><td class="num" data-label="フル編集">＋1,500円</td></tr>
 </tbody></table></div>
 <div class="basic-notes">
-<p class="note">※表の時間は完成尺（編集後の長さ）です。10分超は「〜10分」の料金に、超過分（1分ごと）を加算します。縦型・横型どちらも対応。通常動画も切り抜きも、この表の料金で同じです。</p>
-<p class="note">※切り抜きの基本料金は、切り抜き箇所をご指定いただいた場合の料金です。配信アーカイブは、該当箇所のタイムスタンプ指定がスムーズです。</p>
-<p class="note">※<b>切り抜き箇所の指定がない場合は、選定作業として追加料金がかかります</b>（オプション「切り抜き箇所の選定」／1本 1,000円〜）。元動画の長さで金額が変わる場合があり、着手前にお見積もりでご提示します。</p>
-<p class="note">納期の目安は<a href="#delivery">「納期の目安」</a>をご確認ください。</p>
+<p class="note">※表の時間は完成尺（編集後の長さ）です。</p>
+<p class="note">※10分超は「〜10分」の料金に、超過分（1分ごと）を加算します。</p>
+<p class="note">※<b>切り抜き箇所の指定がない場合は、選定作業として追加料金がかかります</b>。オプション「切り抜き箇所の選定」（1本 1,000円〜）。</p>
 </div>
-<details class="price-fold js-fold"><summary>月額プラン（共通）</summary><div class="price-fold-body">
-<p class="note" style="margin-top:0">毎月まとめて頼むとお得なプランです。全プラン フル編集／通常動画・切り抜き共通。</p>
+<details class="price-fold js-fold"><summary>月額プラン（共通）<span class="fold-sub">毎月まとめて頼むとお得なプランです。全プラン フル編集／通常動画・切り抜き共通</span></summary><div class="price-fold-body">
 <div class="price-wrap"><table class="price monthly-table"><thead><tr><th>プラン</th><th class="num">月額料金</th><th class="num">1本あたり</th></tr></thead>
 <tbody>
 <tr><td class="cell plan-cell" data-label="プラン"><span class="plan-badge">A</span>〜90秒（月10本まで）</td><td class="num" data-label="月額料金">27,000円</td><td class="num" data-label="1本あたり">2,700円<span class="save">10％引</span></td></tr>
@@ -2542,15 +2602,14 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </tbody></table></div>
 <p class="note">※上限を超えた分は単品料金で追加可。表にない本数はお見積もり。</p>
 </div></details>
-<details class="price-fold js-fold"><summary>オプション一覧</summary><div class="price-fold-body">
-<p class="note" style="margin-top:0">以下のオプションは通常動画・切り抜きのどちらにもご利用いただけます。</p>
+<details class="price-fold js-fold"><summary>オプション一覧<span class="fold-sub">通常動画・切り抜きのどちらにもご利用いただけます</span></summary><div class="price-fold-body">
 <div class="price-wrap"><table class="price option-table"><thead><tr><th>項目</th><th class="num">料金</th></tr></thead>
 <tbody>
 <tr><td>テロップデザイン新規作成</td><td class="num">5,000円〜（使い回し可）</td></tr>
 <tr><td>修正（3回目以降）</td><td class="num">1回 1,000円〜</td></tr>
 <tr><td>特急対応（48時間以内の初稿）</td><td class="num">基本料金＋50％</td></tr>
 <tr><td>タイトル・概要文の作成</td><td class="num">1,000円／本〜</td></tr>
-<tr><td>追加素材のリサーチ</td><td class="num">1,000円／本〜</td></tr>
+<tr><td>素材おまかせ</td><td class="num">1,000円／本〜</td></tr>
 <tr><td>実績公開割引</td><td class="num">基本料金の5％OFF</td></tr>
 <tr><td>切り抜き箇所の選定</td><td class="num">1,000円／本〜</td></tr>
 </tbody></table></div>
@@ -2573,7 +2632,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <div class="delivery-card glass reveal inview" style="animation-delay: 70ms;"><span class="d-len">〜30分</span><span class="d-days"><b>10</b><span>営業日〜</span></span><span class="d-label">長尺</span></div>
 <div class="delivery-card glass reveal inview" style="animation-delay: 140ms;"><span class="d-len">〜60分</span><span class="d-days"><b>14</b><span>営業日〜</span></span><span class="d-label">長尺・大ボリューム</span></div>
 </div>
-<p class="delivery-note">通常動画・切り抜き共通 ／ 営業日は月・火・木・金・土（水曜・日曜・祝日はお休み）<br>※正式な日程はお見積もり時にご案内します</p>
+<p class="delivery-note">通常動画・切り抜き共通<br>営業日：月・火・木・金・土<br>（水曜・日曜・祝日はお休み）<br>※正式な日程はお見積もり時にご案内します</p>
 <h3 class="block">ご依頼の流れ</h3>
 <ol class="flow">
 <li class="flow-start glass reveal inview" style="animation-delay: 210ms;"><span class="n">1</span><b>お問い合わせ</b><p>動画の内容・本数・ご希望納期をお知らせください。</p></li>
@@ -2585,13 +2644,33 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <p class="note">※混み具合や内容により前後する場合があります。</p>
 </div>
 </section>
+<!-- AVAILABILITY CALENDAR -->
+<section class="section" id="calendar">
+<div class="wrap reveal" style="animation-delay: 0ms;">
+<p class="kicker">Availability</p>
+<h2>対応可能日カレンダー</h2>
+<p class="sub">今月と来月の空き状況です。営業日は月・火・木・金・土（水曜・日曜・祝日はお休み）。受付できる日をタップすると、お問い合わせフォームの「希望納期」にその日が入ります。</p>
+<div class="cal-card glass">
+<div class="cal-legend" aria-label="カレンダーの見方">
+<span><span class="cal-mk mk-open">○</span>受付できる日</span>
+<span><span class="cal-mk mk-busy">△</span>混み気味（ご相談ください）</span>
+<span><span class="cal-mk mk-full">×</span>満枠</span>
+<span><span class="cal-mk mk-closed" aria-hidden="true"></span>お休み（水・日・祝）</span>
+</div>
+<div class="cal-months" id="cal-months" data-cal-overrides="{}"><div class="cal-month"><h3>2026年12月</h3><div class="cal-grid"><span class="cal-dow sun">日</span><span class="cal-dow">月</span><span class="cal-dow">火</span><span class="cal-dow">水</span><span class="cal-dow">木</span><span class="cal-dow">金</span><span class="cal-dow sat">土</span><span class="cal-day is-empty" aria-hidden="true"></span><span class="cal-day is-empty" aria-hidden="true"></span><button type="button" class="cal-day st-past" data-date="2026-12-01" data-status="past" title="2026年12月1日（火）" aria-label="2026年12月1日（火）：過ぎた日です"><span class="cal-d">1</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-02" data-status="past" title="2026年12月2日（水）" aria-label="2026年12月2日（水）：過ぎた日です"><span class="cal-d">2</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-03" data-status="past" title="2026年12月3日（木）" aria-label="2026年12月3日（木）：過ぎた日です"><span class="cal-d">3</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-04" data-status="past" title="2026年12月4日（金）" aria-label="2026年12月4日（金）：過ぎた日です"><span class="cal-d">4</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-05" data-status="past" title="2026年12月5日（土）" aria-label="2026年12月5日（土）：過ぎた日です"><span class="cal-d">5</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-06" data-status="past" title="2026年12月6日（日）" aria-label="2026年12月6日（日）：過ぎた日です"><span class="cal-d">6</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-07" data-status="past" title="2026年12月7日（月）" aria-label="2026年12月7日（月）：過ぎた日です"><span class="cal-d">7</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-past" data-date="2026-12-08" data-status="past" title="2026年12月8日（火）" aria-label="2026年12月8日（火）：過ぎた日です"><span class="cal-d">8</span><span class="cal-m" aria-hidden="true"></span></button><button type="button" class="cal-day st-closed is-today" data-date="2026-12-09" data-status="closed" title="2026年12月9日（水）" aria-label="2026年12月9日（水）：お休みです"><span class="cal-d">9</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-10" data-status="open" title="2026年12月10日（木）" aria-label="2026年12月10日（木）：受付できます"><span class="cal-d">10</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-11" data-status="open" title="2026年12月11日（金）" aria-label="2026年12月11日（金）：受付できます"><span class="cal-d">11</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-12" data-status="open" title="2026年12月12日（土）" aria-label="2026年12月12日（土）：受付できます"><span class="cal-d">12</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2026-12-13" data-status="closed" title="2026年12月13日（日）" aria-label="2026年12月13日（日）：お休みです"><span class="cal-d">13</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-14" data-status="open" title="2026年12月14日（月）" aria-label="2026年12月14日（月）：受付できます"><span class="cal-d">14</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-15" data-status="open" title="2026年12月15日（火）" aria-label="2026年12月15日（火）：受付できます"><span class="cal-d">15</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2026-12-16" data-status="closed" title="2026年12月16日（水）" aria-label="2026年12月16日（水）：お休みです"><span class="cal-d">16</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-17" data-status="open" title="2026年12月17日（木）" aria-label="2026年12月17日（木）：受付できます"><span class="cal-d">17</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-18" data-status="open" title="2026年12月18日（金）" aria-label="2026年12月18日（金）：受付できます"><span class="cal-d">18</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-19" data-status="open" title="2026年12月19日（土）" aria-label="2026年12月19日（土）：受付できます"><span class="cal-d">19</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2026-12-20" data-status="closed" title="2026年12月20日（日）" aria-label="2026年12月20日（日）：お休みです"><span class="cal-d">20</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-21" data-status="open" title="2026年12月21日（月）" aria-label="2026年12月21日（月）：受付できます"><span class="cal-d">21</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-22" data-status="open" title="2026年12月22日（火）" aria-label="2026年12月22日（火）：受付できます"><span class="cal-d">22</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2026-12-23" data-status="closed" title="2026年12月23日（水）" aria-label="2026年12月23日（水）：お休みです"><span class="cal-d">23</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-24" data-status="open" title="2026年12月24日（木）" aria-label="2026年12月24日（木）：受付できます"><span class="cal-d">24</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-25" data-status="open" title="2026年12月25日（金）" aria-label="2026年12月25日（金）：受付できます"><span class="cal-d">25</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-26" data-status="open" title="2026年12月26日（土）" aria-label="2026年12月26日（土）：受付できます"><span class="cal-d">26</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2026-12-27" data-status="closed" title="2026年12月27日（日）" aria-label="2026年12月27日（日）：お休みです"><span class="cal-d">27</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-28" data-status="open" title="2026年12月28日（月）" aria-label="2026年12月28日（月）：受付できます"><span class="cal-d">28</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2026-12-29" data-status="open" title="2026年12月29日（火）" aria-label="2026年12月29日（火）：受付できます"><span class="cal-d">29</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2026-12-30" data-status="closed" title="2026年12月30日（水）" aria-label="2026年12月30日（水）：お休みです"><span class="cal-d">30</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2026-12-31" data-status="open" title="2026年12月31日（木）" aria-label="2026年12月31日（木）：受付できます"><span class="cal-d">31</span><span class="cal-m" aria-hidden="true">○</span></button></div></div><div class="cal-month"><h3>2027年1月</h3><div class="cal-grid"><span class="cal-dow sun">日</span><span class="cal-dow">月</span><span class="cal-dow">火</span><span class="cal-dow">水</span><span class="cal-dow">木</span><span class="cal-dow">金</span><span class="cal-dow sat">土</span><span class="cal-day is-empty" aria-hidden="true"></span><span class="cal-day is-empty" aria-hidden="true"></span><span class="cal-day is-empty" aria-hidden="true"></span><span class="cal-day is-empty" aria-hidden="true"></span><span class="cal-day is-empty" aria-hidden="true"></span><button type="button" class="cal-day st-closed" data-date="2027-01-01" data-status="closed" title="祝日：元日" aria-label="2027年1月1日（金）：お休みです"><span class="cal-d">1</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-02" data-status="open" title="2027年1月2日（土）" aria-label="2027年1月2日（土）：受付できます"><span class="cal-d">2</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-03" data-status="closed" title="2027年1月3日（日）" aria-label="2027年1月3日（日）：お休みです"><span class="cal-d">3</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-04" data-status="open" title="2027年1月4日（月）" aria-label="2027年1月4日（月）：受付できます"><span class="cal-d">4</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-05" data-status="open" title="2027年1月5日（火）" aria-label="2027年1月5日（火）：受付できます"><span class="cal-d">5</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-06" data-status="closed" title="2027年1月6日（水）" aria-label="2027年1月6日（水）：お休みです"><span class="cal-d">6</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-07" data-status="open" title="2027年1月7日（木）" aria-label="2027年1月7日（木）：受付できます"><span class="cal-d">7</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-08" data-status="open" title="2027年1月8日（金）" aria-label="2027年1月8日（金）：受付できます"><span class="cal-d">8</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-09" data-status="open" title="2027年1月9日（土）" aria-label="2027年1月9日（土）：受付できます"><span class="cal-d">9</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-10" data-status="closed" title="2027年1月10日（日）" aria-label="2027年1月10日（日）：お休みです"><span class="cal-d">10</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-11" data-status="closed" title="祝日：成人の日" aria-label="2027年1月11日（月）：お休みです"><span class="cal-d">11</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-12" data-status="open" title="2027年1月12日（火）" aria-label="2027年1月12日（火）：受付できます"><span class="cal-d">12</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-13" data-status="closed" title="2027年1月13日（水）" aria-label="2027年1月13日（水）：お休みです"><span class="cal-d">13</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-14" data-status="open" title="2027年1月14日（木）" aria-label="2027年1月14日（木）：受付できます"><span class="cal-d">14</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-15" data-status="open" title="2027年1月15日（金）" aria-label="2027年1月15日（金）：受付できます"><span class="cal-d">15</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-16" data-status="open" title="2027年1月16日（土）" aria-label="2027年1月16日（土）：受付できます"><span class="cal-d">16</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-17" data-status="closed" title="2027年1月17日（日）" aria-label="2027年1月17日（日）：お休みです"><span class="cal-d">17</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-18" data-status="open" title="2027年1月18日（月）" aria-label="2027年1月18日（月）：受付できます"><span class="cal-d">18</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-19" data-status="open" title="2027年1月19日（火）" aria-label="2027年1月19日（火）：受付できます"><span class="cal-d">19</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-20" data-status="closed" title="2027年1月20日（水）" aria-label="2027年1月20日（水）：お休みです"><span class="cal-d">20</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-21" data-status="open" title="2027年1月21日（木）" aria-label="2027年1月21日（木）：受付できます"><span class="cal-d">21</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-22" data-status="open" title="2027年1月22日（金）" aria-label="2027年1月22日（金）：受付できます"><span class="cal-d">22</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-23" data-status="open" title="2027年1月23日（土）" aria-label="2027年1月23日（土）：受付できます"><span class="cal-d">23</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-24" data-status="closed" title="2027年1月24日（日）" aria-label="2027年1月24日（日）：お休みです"><span class="cal-d">24</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-25" data-status="open" title="2027年1月25日（月）" aria-label="2027年1月25日（月）：受付できます"><span class="cal-d">25</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-26" data-status="open" title="2027年1月26日（火）" aria-label="2027年1月26日（火）：受付できます"><span class="cal-d">26</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-27" data-status="closed" title="2027年1月27日（水）" aria-label="2027年1月27日（水）：お休みです"><span class="cal-d">27</span><span class="cal-m" aria-hidden="true">休</span></button><button type="button" class="cal-day st-open" data-date="2027-01-28" data-status="open" title="2027年1月28日（木）" aria-label="2027年1月28日（木）：受付できます"><span class="cal-d">28</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-29" data-status="open" title="2027年1月29日（金）" aria-label="2027年1月29日（金）：受付できます"><span class="cal-d">29</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-open" data-date="2027-01-30" data-status="open" title="2027年1月30日（土）" aria-label="2027年1月30日（土）：受付できます"><span class="cal-d">30</span><span class="cal-m" aria-hidden="true">○</span></button><button type="button" class="cal-day st-closed" data-date="2027-01-31" data-status="closed" title="2027年1月31日（日）" aria-label="2027年1月31日（日）：お休みです"><span class="cal-d">31</span><span class="cal-m" aria-hidden="true">休</span></button></div></div></div>
+<p class="cal-picked" id="cal-picked" aria-live="polite"></p>
+<p class="note cal-editor-hint">編集者用モード：日付をタップするたびに「受付可 → 混み気味 → 満枠 → お休み」の順で切り替わります。切り替えた状態は、この下の「編集したページをダウンロード」や「GitHub用ファイル一式」にもそのまま反映されます。「変更を元に戻す」で最初の状態に戻ります。</p>
+<p class="note">※空き状況は目安です。正式な日程はお見積もり時にご案内します。</p>
+</div>
+</div>
+</section>
 <!-- COMMON TERMS -->
 <section class="section" id="terms">
-<div class="wrap reveal inview" style="animation-delay: 0ms;">
+<div class="wrap reveal" style="animation-delay: 70ms;">
 <p class="kicker">Guide</p>
 <h2>ご依頼について</h2>
 <div class="guide-grid">
-<details class="guide-box glass fold-guide js-fold reveal inview" style="animation-delay: 70ms;"><summary>基本ルール</summary><ul>
+<details class="guide-box glass fold-guide js-fold reveal" style="animation-delay: 140ms;"><summary>基本ルール</summary><ul>
 <li>修正は2回まで無料（内容をまとめて1回としてカウント）</li>
 <li>納品：MP4／Google Drive</li>
 <li>お支払い：銀行振込・納品後7日以内</li>
@@ -2599,37 +2678,35 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </ul>
 <p class="note">※編集者側のミスによる修正は回数に含みません。大幅な内容変更や特別な素材探しは追加料金となる場合があります。</p>
 </details>
-<details class="guide-box glass fold-guide js-fold reveal inview" style="animation-delay: 140ms;"><summary>追加料金・実績公開</summary><ul>
+<details class="guide-box glass fold-guide js-fold reveal" style="animation-delay: 210ms;"><summary>追加料金・実績公開</summary><ul>
 <li>追加料金がある場合は、作業前にお見積もりします</li>
 <li>実績掲載は事前許可をいただいた場合のみ</li>
-<li>掲載を許可いただける場合、基本料金から5％割引</li>
-<li>フル編集には通常のBGM・SE選定と挿入を含みます</li>
+<li>（掲載を許可いただける場合、基本料金から5％割引）</li>
 </ul></details>
 </div>
-<details class="guide-box glass fold-guide js-fold reveal inview" style="margin-top: 18px; animation-delay: 210ms;"><summary>ご用意いただく素材</summary>
-<p class="note" style="margin:0 0 12px">ご依頼確定後、以下の素材をお送りください。揃っていないものがあっても大丈夫です。お問い合わせの際にご相談ください。</p>
+<details class="guide-box glass fold-guide js-fold reveal" style="margin-top: 18px; animation-delay: 0ms;"><summary>ご用意いただく素材</summary>
+<p class="note" style="margin:0 0 12px">ご依頼確定後、以下の素材をお送りください。お問い合わせの際にご相談ください。</p>
 <ul class="mat-list">
-<li>元動画（MP4形式がおすすめです）／配信の場合はアーカイブのURL</li>
+<li>元動画／配信の場合はアーカイブのURL</li>
 <li>切り抜きは、使いたい場面のタイムスタンプ（選定のお任せも可）</li>
 <li>ロゴ・イラスト・立ち絵などの画像素材</li>
-<li>テロップの文案・台本（あれば）</li>
-<li>使いたいBGM・SE・フォント（指定がある場合）</li>
-<li>参考にしたい動画のリンク（イメージの共有用）</li>
-<li>NG表現・表記のルール（あれば）</li>
+<li>テロップの文案・台本（任意）</li>
+<li>使いたいBGM・SE・フォント</li>
+<li>参考にしたい動画のリンク（イメージ共有のため）</li>
+<li>NG表現・表記のルール（任意）</li>
 </ul>
-<p class="note">素材はGoogle Driveでの共有がおすすめです。素材集めからお任せいただく場合は、追加料金（オプション「追加素材のリサーチ」）がかかります。</p>
+<p class="note">「素材おまかせ」の場合は別途料金がかかります</p>
 </details>
-<details class="guide-box glass fold-guide js-fold reveal inview" style="margin-top: 18px; animation-delay: 0ms;"><summary>キャンセル・変更について</summary><ul>
-<li>編集に着手する前であれば、キャンセル料はかかりません</li>
-<li>着手後のキャンセルは、進捗分の料金をお支払いいただきます</li>
-<li>初稿提出後のキャンセルは、基本料金の全額をお支払いいただきます</li>
-<li>納期や内容の変更は、早めにご相談いただければ可能な範囲で対応します</li>
+<details class="guide-box glass fold-guide js-fold reveal" style="margin-top: 18px; animation-delay: 70ms;"><summary>キャンセル・変更について</summary><ul>
+<li>着手前：無料</li>
+<li>着手後：料金の50%</li>
+<li>初稿提出後：料金の100%</li>
 </ul></details>
 </div>
 </section>
 <!-- FAQ -->
 <section class="section" id="faq">
-<div class="wrap reveal inview" style="animation-delay: 70ms;">
+<div class="wrap reveal" style="animation-delay: 140ms;">
 <p class="kicker">FAQ</p>
 <h2>よくあるご質問</h2>
 <p class="sub">初めてご依頼いただく方からよくいただくご質問をまとめました。</p>
@@ -2640,14 +2717,14 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 <details class="faq-item glass"><summary>修正は何回まで？</summary><p>2回まで無料です。3回目以降は1回1,000円〜（こちらのミスによる修正は回数に含みません）。</p></details>
 <details class="faq-item glass"><summary>支払い方法は？</summary><p>銀行振込で、納品後7日以内にお願いしています。</p></details>
 <details class="faq-item glass"><summary>テスト編集は無料？</summary><p>初回1回のみ無料です。仕上がりを確認してから、本依頼をご検討ください。</p></details>
-<details class="faq-item glass"><summary>キャンセルはできる？</summary><p>着手前は無料です。着手後は進捗分、初稿提出後は全額をお支払いいただきます。</p></details>
+<details class="faq-item glass"><summary>キャンセルはできる？</summary><p>キャンセル・変更料は、着手前は無料、着手後は料金の50%、初稿提出後は100%です。</p></details>
 <details class="faq-item glass"><summary>実績公開で割引になる？</summary><p>はい。公開を許可いただければ、基本料金から5％割引します。</p></details>
 </div>
 </div>
 </section>
 <!-- CONTACT -->
 <section class="section" id="contact">
-<div class="wrap reveal inview" style="animation-delay: 140ms;">
+<div class="wrap reveal" style="animation-delay: 210ms;">
 <p class="kicker">Contact</p>
 <h2>お問い合わせ</h2>
 <p class="sub">ご相談・お見積もりは無料です。分かる範囲で入力して、送信用の文章を作成してください。</p>
@@ -2677,7 +2754,7 @@ body.editor-on .work-card .thumb:hover{outline-color:var(--blue)}
 </div>
 </div>
 </div>
-<form class="contact-form glass reveal inview" id="inquiry-form" novalidate="" style="animation-delay: 210ms;">
+<form class="contact-form glass reveal" id="inquiry-form" novalidate="" style="animation-delay: 0ms;">
 <div class="form-grid">
 <div class="field"><label for="f-name">お名前・活動名<span class="req">必須</span></label><input autocomplete="name" id="f-name" name="name" placeholder="例：○○（ゲーム実況）" type="text"></div>
 <div class="field"><label for="f-contact">返信先<span class="req">必須</span></label><input id="f-contact" name="contact" placeholder="メールアドレス、またはチャットのアカウント名" type="text"><p class="hint">返信を受け取りたい連絡先をご記入ください。</p></div>
@@ -2838,6 +2915,168 @@ e.preventDefault();
 toggle();
 });
 });
+})();
+</script>
+<script>
+(function(){
+/* 対応可能日カレンダー：今月と来月の2か月分を表示する。
+   初期状態は営業日ルール（月・火・木・金・土が営業、水・日・祝は休み）から自動判定。
+   編集者用モードで日をタップすると状態が切り替わり、その上書きは
+   #cal-months の data-cal-overrides 属性に残るため、
+   ページのダウンロード／GitHub用ファイル書き出しにもそのまま反映される */
+var root=document.getElementById("cal-months");
+if(!root)return;
+var pickedEl=document.getElementById("cal-picked");
+var DOW=["日","月","火","水","木","金","土"];
+var MARKS={open:"○",busy:"△",full:"×",closed:"休",past:""};
+var CYCLE=["open","busy","full","closed"];
+function pad(n){return (n<10?"0":"")+n;}
+function keyOf(y,m,d){return y+"-"+pad(m)+"-"+pad(d);}
+/* 日本の祝日（その年の分を計算：固定日＋ハッピーマンデー＋春分・秋分＋振替休日＋国民の休日） */
+function jpHolidays(year){
+var names={};
+function add(m,d,name){names[keyOf(year,m,d)]=name;}
+add(1,1,"元日");add(2,11,"建国記念の日");add(2,23,"天皇誕生日");
+add(4,29,"昭和の日");add(5,3,"憲法記念日");add(5,4,"みどりの日");add(5,5,"こどもの日");
+add(8,11,"山の日");add(11,3,"文化の日");add(11,23,"勤労感謝の日");
+function nthMonday(month,n){
+var c=0;
+for(var d=1;d<=31;d++){
+var dt=new Date(year,month-1,d);
+if(dt.getMonth()!==month-1)break;
+if(dt.getDay()===1){c++;if(c===n)return d;}
+}
+return 0;
+}
+add(1,nthMonday(1,2),"成人の日");
+add(7,nthMonday(7,3),"海の日");
+add(9,nthMonday(9,3),"敬老の日");
+add(10,nthMonday(10,2),"スポーツの日");
+add(3,Math.floor(20.8431+0.242194*(year-1980))-Math.floor((year-1980)/4),"春分の日");
+add(9,Math.floor(23.2488+0.242194*(year-1980))-Math.floor((year-1980)/4),"秋分の日");
+/* 振替休日：祝日が日曜なら、翌日以降で祝日でない最初の日を休みにする */
+Object.keys(names).forEach(function(k){
+var p=k.split("-");
+var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+if(dt.getDay()!==0)return;
+var nx=new Date(dt.getTime());
+do{nx.setDate(nx.getDate()+1);}while(names[keyOf(nx.getFullYear(),nx.getMonth()+1,nx.getDate())]);
+names[keyOf(nx.getFullYear(),nx.getMonth()+1,nx.getDate())]="振替休日";
+});
+/* 国民の休日：前後を祝日に挟まれた平日 */
+for(var m=1;m<=12;m++){
+var dim=new Date(year,m,0).getDate();
+for(var d=2;d<dim;d++){
+var k2=keyOf(year,m,d);
+if(names[k2])continue;
+var dow=new Date(year,m-1,d).getDay();
+if(dow===0||dow===6)continue;
+if(names[keyOf(year,m,d-1)]&&names[keyOf(year,m,d+1)])names[k2]="国民の休日";
+}
+}
+return names;
+}
+var holidayCache={};
+function holidaysFor(year){
+if(!holidayCache[year])holidayCache[year]=jpHolidays(year);
+return holidayCache[year];
+}
+function getOverrides(){
+try{return JSON.parse(root.getAttribute("data-cal-overrides")||"{}")||{};}
+catch(e){return {};}
+}
+function defaultStatus(y,m,d){
+var now=new Date();
+var todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var dt=new Date(y,m-1,d);
+if(dt<todayStart)return "past";
+if(holidaysFor(y)[keyOf(y,m,d)])return "closed";
+var dow=dt.getDay();
+if(dow===0||dow===3)return "closed";
+return "open";
+}
+function statusOf(y,m,d,ov){
+var k=keyOf(y,m,d);
+if(ov&&ov[k])return ov[k];
+return defaultStatus(y,m,d);
+}
+var selectedDate="";
+function render(){
+var ov=getOverrides();
+var now=new Date();
+var y0=now.getFullYear(),m0=now.getMonth();
+var html="";
+for(var off=0;off<2;off++){
+var base=new Date(y0,m0+off,1);
+var y=base.getFullYear(),m=base.getMonth()+1;
+var hols=holidaysFor(y);
+var firstDow=new Date(y,m-1,1).getDay();
+var dim=new Date(y,m,0).getDate();
+html+='<div class="cal-month"><h3>'+y+'年'+m+'月</h3><div class="cal-grid">';
+for(var w=0;w<7;w++){
+html+='<span class="cal-dow'+(w===0?" sun":w===6?" sat":"")+'">'+DOW[w]+'</span>';
+}
+for(var b=0;b<firstDow;b++)html+='<span class="cal-day is-empty" aria-hidden="true"></span>';
+for(var d=1;d<=dim;d++){
+var st=statusOf(y,m,d,ov);
+var k=keyOf(y,m,d);
+var isToday=(y===now.getFullYear()&&m===now.getMonth()+1&&d===now.getDate());
+var holName=hols[k];
+var label=y+"年"+m+"月"+d+"日（"+DOW[new Date(y,m-1,d).getDay()]+"）";
+var title=holName?("祝日："+holName):label;
+html+='<button type="button" class="cal-day st-'+st+(isToday?" is-today":"")+(selectedDate===k?" is-selected":"")+'" data-date="'+k+'" data-status="'+st+'" title="'+title+'" aria-label="'+label+"："+(st==="open"?"受付できます":st==="busy"?"混み気味です":st==="full"?"満枠です":st==="past"?"過ぎた日です":"お休みです")+'">'
++'<span class="cal-d">'+d+'</span><span class="cal-m" aria-hidden="true">'+MARKS[st]+'</span></button>';
+}
+html+='</div></div>';
+}
+root.innerHTML=html;
+}
+function markDirty(){
+var box=document.getElementById("mode-state");
+var txt=document.getElementById("mode-state-text");
+if(box)box.classList.add("is-dirty");
+if(txt)txt.textContent="変更あり（ダウンロードで保存できます）";
+}
+root.addEventListener("click",function(e){
+var btn=e.target.closest?e.target.closest(".cal-day"):null;
+if(!btn||btn.classList.contains("is-empty"))return;
+var k=btn.getAttribute("data-date");
+if(!k)return;
+var p=k.split("-");
+var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);
+if(document.body.classList.contains("editor-on")){
+var ov=getOverrides();
+var cur=statusOf(y,m,d,ov);
+var next=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+if(next===defaultStatus(y,m,d)){delete ov[k];}
+else{ov[k]=next;}
+root.setAttribute("data-cal-overrides",JSON.stringify(ov));
+render();
+markDirty();
+return;
+}
+var st=btn.getAttribute("data-status");
+var label=y+"年"+m+"月"+d+"日（"+DOW[new Date(y,m-1,d).getDay()]+"）";
+if(st==="open"||st==="busy"){
+selectedDate=k;
+var input=document.getElementById("f-deadline");
+if(input)input.value=k;
+render();
+if(pickedEl)pickedEl.textContent="希望納期に "+label+" をセットしました。下のお問い合わせフォームにそのまま入っています。";
+}else if(st==="full"){
+if(pickedEl)pickedEl.textContent=label+" は満枠です。○（受付できる日）からお選びください。";
+}else if(st==="closed"){
+if(pickedEl)pickedEl.textContent=label+" はお休みです。○（受付できる日）からお選びください。";
+}
+});
+var resetBtn=document.getElementById("editor-reset");
+if(resetBtn)resetBtn.addEventListener("click",function(){
+root.setAttribute("data-cal-overrides","{}");
+selectedDate="";
+if(pickedEl)pickedEl.textContent="";
+render();
+});
+render();
 })();
 </script>
 
